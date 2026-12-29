@@ -1,0 +1,82 @@
+{
+  "description": "bet_ledger.py duplicate, verification, classification and prediction contracts",
+  "duplicate": {
+    "expected_error": "LedgerError: feature already recorded: feat-dup",
+    "line_count": 1
+  },
+  "verification_unverified": {
+    "expected_error": "LedgerError: only independently verified done features can enter the ledger"
+  },
+  "verification_not_done": {
+    "expected_error": "LedgerError: only independently verified done features can enter the ledger"
+  },
+  "verification_verified": {
+    "expected": "accepted"
+  },
+  "classification_valid": {
+    "domain": "api",
+    "size": "s",
+    "risk": "low",
+    "complexity": "low",
+    "feature_weight": 3,
+    "model_bets": {
+      "m": {
+        "outcome": "good",
+        "weight": 2,
+        "rationale": "r"
+      }
+    }
+  },
+  "classification_missing_domain": {
+    "expected_error": "LedgerError: classification missing domain"
+  },
+  "classification_bad_size": {
+    "expected_error": "LedgerError: classification domain or size is outside the ledger vocabulary"
+  },
+  "classification_bad_weight": {
+    "expected_error": "LedgerError: feature_weight must be an integer from 1 to 5"
+  },
+  "classification_bad_bet_outcome": {
+    "expected_error": "LedgerError: model bet for m must be good or wrong"
+  },
+  "classification_no_rationale": {
+    "expected_error": "LedgerError: model bet for m needs evidence rationale"
+  },
+  "prediction_exact": {
+    "profile": "cost",
+    "match": "domain+size",
+    "sample_size": 1,
+    "confidence": "low",
+    "predicted_minutes": 10.0,
+    "predicted_cost_usd": 1.0,
+    "cost_status": "estimated"
+  },
+  "prediction_domain": {
+    "profile": "cost",
+    "match": "domain",
+    "sample_size": 2,
+    "confidence": "low",
+    "predicted_minutes": 15.0,
+    "predicted_cost_usd": 2.0,
+    "cost_status": "estimated"
+  },
+  "prediction_global": {
+    "profile": "cost",
+    "match": "global",
+    "sample_size": 2,
+    "confidence": "low",
+    "predicted_minutes": 20.0,
+    "predicted_cost_usd": 2.0,
+    "cost_status": "estimated"
+  },
+  "confidence_thresholds": {
+    "0": "low",
+    "2": "low",
+    "3": "medium",
+    "4": "medium",
+    "5": "high",
+    "6": "high"
+  },
+  "source_contract": "bet_ledger.LedgerStore.append_if_absent/require_verified_done/validate_classification/predict_from_entries/confidence",
+  "captured_from": "Python golden oracle (detached 83cf45a + OBS-09 patch), 2026-11-14"
+}

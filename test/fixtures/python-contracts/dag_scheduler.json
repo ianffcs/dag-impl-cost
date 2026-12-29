@@ -1,0 +1,79 @@
+{
+  "description": "dag_scheduler scheduler scenarios via ScriptedAgent fakes",
+  "source_contract": "dag_scheduler.run_dag + impl_dag.cmd_run with tests.fakes.ScriptedAgent",
+  "captured_from": "Python golden oracle (detached 83cf45a + OBS-09 patch), 2026-11-14",
+  "dependency_order": {
+    "node_states": {
+      "a": "done",
+      "b": "done",
+      "c": "done",
+      "d": "done"
+    },
+    "a_before_b": true,
+    "a_before_c": true,
+    "d_after_b_and_c": true
+  },
+  "serial_mode": {
+    "all_done": true,
+    "peak_concurrency": 1
+  },
+  "max_parallel_cap": {
+    "peak_concurrency": 2
+  },
+  "failure_blocks_descendants": {
+    "states": {
+      "a": "done",
+      "b": "failed",
+      "c": "done",
+      "d": "blocked"
+    },
+    "d_reason": "dependency failed or was blocked",
+    "d_never_started": true
+  },
+  "blocked_propagates": {
+    "states": [
+      "failed",
+      "blocked",
+      "blocked"
+    ]
+  },
+  "resume_completed": {
+    "called_nodes": [
+      "b"
+    ],
+    "a_state_transitions": [],
+    "b_state_transitions": [
+      "running",
+      "done"
+    ]
+  },
+  "unrelated_overlapping_writes": {
+    "error_contains": "unrelated nodes b and c have overlapping writes"
+  },
+  "dependent_overlapping_writes": {
+    "c_state": "done",
+    "b_before_c": true,
+    "peak_concurrency": 1
+  },
+  "scheduler_stall": {
+    "error": "scheduler stalled with pending nodes"
+  },
+  "state_and_progress": {
+    "state_transitions": [
+      [
+        "a",
+        "running"
+      ],
+      [
+        "a",
+        "done"
+      ]
+    ],
+    "progress_lines": [
+      [
+        "done: a -> ok",
+        false
+      ]
+    ]
+  }
+}

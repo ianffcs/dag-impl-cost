@@ -1,0 +1,69 @@
+;; Recorded with Python 3.14.10 from `python3 scripts/state_tracking.py hmm < input.json`,
+;; scripts/state_tracking.py at commit 0c8595c. Pairs of input and what it printed:
+;; the result (exit 0) or the text under "error" (exit 1).
+;; An input is written as its difference from :base; nil means the field is left out.
+{:base {:pi [0.6 0.4] :A [[0.7 0.3] [0.4 0.6]] :B [[0.8 0.2] [0.3 0.7]] :observations [0]}
+ :answered
+ [[{:observations [0 1 0 1]}
+   {:filtered_probs [{:state_probs [0.8 0.2] :most_likely_state 0 :entropy 0.5004024235381879} {:state_probs [0.33684210526315783 0.6631578947368421] :most_likely_state 1 :entropy 0.6389186110504587} {:state_probs [0.7281070745697897 0.2718929254302103] :most_likely_state 0 :entropy 0.5851325101055244} {:state_probs [0.31650846462471877 0.6834915353752812] :most_likely_state 1 :entropy 0.6242095703105011}] :state_sequence [0 0 0 1] :log_likelihood -3.01489062843822 :entropy 0.6242095703105011 :final_state [0.31650846462471877 0.6834915353752812]}]
+  [{:previous_state [0.9 0.1]}
+   {:filtered_probs [{:state_probs [0.96 0.039999999999999994] :most_likely_state 0 :entropy 0.167944147734173}] :state_sequence [0] :log_likelihood -0.2876820724517808 :entropy 0.167944147734173 :final_state [0.96 0.039999999999999994]}]
+  [{:pi [0.6 0.3 0.1] :A [[0.8 0.15 0.05] [0.1 0.7 0.2] [0.05 0.15 0.8]] :B [[0.9 0.1] [0.5 0.5] [0.1 0.9]] :observations [0 1 0 1 1]}
+   {:filtered_probs [{:state_probs [0.7714285714285714 0.21428571428571425 0.014285714285714287] :most_likely_state 0 :entropy 0.5909825058921595} {:state_probs [0.22715736040609139 0.47588832487309646 0.29695431472081213] :most_likely_state 1 :entropy 1.0506091812562277} {:state_probs [0.47768275862068976 0.4475172413793103 0.07479999999999999] :most_likely_state 0 :entropy 0.906689634813883} {:state_probs [0.1084632327141473 0.4988648641137255 0.3926719031721272] :most_likely_state 1 :entropy 0.9549169575426697} {:state_probs [0.025823897412569005 0.3505978335350746 0.6235782690523564] :most_likely_state 2 :entropy 0.7563950986285852}] :state_sequence [1 1 1 2 2] :log_likelihood -3.826921719731132 :entropy 0.7563950986285852 :final_state [0.025823897412569005 0.3505978335350746 0.6235782690523564]}]
+  [{:pi [1.0 0.0 0.0] :A [[0.1 0.9 0.0] [0.0 0.1 0.9] [0.0 0.0 1.0]] :B [[0.9 0.1] [0.1 0.9] [0.9 0.1]] :observations [0 1 1]}
+   {:filtered_probs [{:state_probs [1.0 0.0 0.0] :most_likely_state 0 :entropy 0.0} {:state_probs [0.012195121951219514 0.9878048780487805 0.0] :most_likely_state 1 :entropy 0.06586093594147827} {:state_probs [0.0006493506493506494 0.525974025974026 0.47337662337662334] :most_likely_state 1 :entropy 0.6967273764179578}] :state_sequence [0 1 2] :log_likelihood -1.976163192226334 :entropy 0.6967273764179578 :final_state [0.0006493506493506494 0.525974025974026 0.47337662337662334]}]
+  [{:pi [1.0] :A [[1]] :B [[1.0 0.0]] :observations [0 0]}
+   {:filtered_probs [{:state_probs [1.0] :most_likely_state 0 :entropy 0.0} {:state_probs [1.0] :most_likely_state 0 :entropy 0.0}] :state_sequence [0 0] :log_likelihood 0.0 :entropy 0.0 :final_state [1.0]}]]
+ :refused
+ [[{:pi nil}
+   "Missing required field: pi"]
+  [{:observations nil}
+   "Missing required field: observations"]
+  [{:pi []}
+   "pi must be a non-empty list"]
+  [{:A {}}
+   "A must be a non-empty list"]
+  [{:B []}
+   "B must be a non-empty list"]
+  [{:A [[1.0 0.0]]}
+   "A must have 2 rows"]
+  [{:A [[1.0 0.0] 3]}
+   "A row 1 must be a list"]
+  [{:A [[0.5 0.5 0.0] [0.5 0.5]]}
+   "A row 0 must have 2 elements"]
+  [{:A [["x" 1.0] [0.5 0.5]]}
+   "A[0] contains non-numeric value"]
+  [{:A [[0.7 0.3] [##Inf 0.0]]}
+   "A[1] contains non-finite value"]
+  [{:A [[0.7 0.3] [-0.1 1.1]]}
+   "A[1] contains negative probability"]
+  [{:A [[0.7 0.3] [0.4 0.7]]}
+   "transition matrix row 1 does not sum to 1.0 (sum=1.1)"]
+  [{:B [[1.0]]}
+   "B must have 2 rows"]
+  [{:B [[] []]}
+   "B must have at least 1 column"]
+  [{:B [[0.5 0.5] [1.0]]}
+   "B row 1 must have 2 elements"]
+  [{:B [[0.5 0.5] [-0.5 1.5]]}
+   "B[1] contains negative probability"]
+  [{:B [[1 1] [0.5 0.5]]}
+   "emission matrix row 0 does not sum to 1.0 (sum=2)"]
+  [{:observations 3}
+   "observations must be a list"]
+  [{:observations []}
+   "observations list is empty"]
+  [{:observations [0 0.5]}
+   "observations[1] must be an integer"]
+  [{:observations [0 2]}
+   "observations[1] out of range (value=2, valid=0..1)"]
+  [{:observations [-1]}
+   "observations[0] out of range (value=-1, valid=0..1)"]
+  [{:previous_state 0.5}
+   "previous_state must be a list of probabilities"]
+  [{:previous_state [1.0]}
+   "previous_state length (1) must match pi length (2)"]
+  [{:previous_state ["a" 1.0]}
+   "previous_state values must be numbers"]
+  [{:previous_state [0.8 0.3]}
+   "previous_state does not sum to 1.0 (sum=1.1)"]]}

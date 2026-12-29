@@ -1,0 +1,87 @@
+;; Recorded with Python 3.14.10 from `python3 scripts/state_tracking.py particle < input.json`,
+;; scripts/state_tracking.py at commit 0c8595c. Pairs of input and what it printed:
+;; the result (exit 0) or the text under "error" (exit 1).
+;; An input is written as its difference from :base; nil means the field is left out.
+{:base {:initial_particles [[0.0] [1.0] [2.0]] :transition_fn {:type "linear" :params {:A [[1.0]] :Q [[0.1]]}} :likelihood_fn {:type "gaussian" :params {:std 1.0}} :observations [1.0] :seed 1}
+ :answered
+ [[{:initial_particles [[-2.0] [-1.0] [0.0] [1.0] [2.0]] :observations [0.5 1.0 3.0] :seed 42}
+   {:results [{:state_estimate [0.5136215683044407] :covariance [[1.0171436156340448]] :ess 3.4618474085389903 :log_marginal_likelihood -1.68699818092668} {:state_estimate [0.810765836820193] :covariance [[0.6249713660558132]] :ess 2.6032914508887868 :log_marginal_likelihood -3.055925610431918} {:state_estimate [1.4181227891496115] :covariance [[0.07921134725487841]] :ess 2.0244220563964435 :log_marginal_likelihood -5.744954808973051}] :final_estimate [1.4181227891496115] :final_covariance [[0.07921134725487841]] :final_ess 2.0244220563964435}]
+  [{:initial_particles [[-2.0] [-1.0] [0.0] [1.0] [2.0]] :transition_fn {} :likelihood_fn {} :observations [0.5 1.0 3.0] :seed nil}
+   {:results [{:state_estimate [0.5136215683044407] :covariance [[1.0171436156340448]] :ess 3.4618474085389903 :log_marginal_likelihood -1.68699818092668} {:state_estimate [0.810765836820193] :covariance [[0.6249713660558132]] :ess 2.6032914508887868 :log_marginal_likelihood -3.055925610431918} {:state_estimate [1.4181227891496115] :covariance [[0.07921134725487841]] :ess 2.0244220563964435 :log_marginal_likelihood -5.744954808973051}] :final_estimate [1.4181227891496115] :final_covariance [[0.07921134725487841]] :final_ess 2.0244220563964435}]
+  [{:initial_particles [[-2.0] [-1.0] [0.0] [1.0] [2.0]] :likelihood_fn {:type "gaussian" :params {:std 0.3}} :observations [0.5 4.0] :seed -7}
+   {:results [{:state_estimate [0.5116208159605213] :covariance [[0.22668494634660277]] :ess 1.687919697724748 :log_marginal_likelihood -1.880017606365406} {:state_estimate [0.938536467279695] :covariance [[0.0004463274119037362]] :ess 1.3290677552455787 :log_marginal_likelihood -54.759922519228276}] :final_estimate [0.938536467279695] :final_covariance [[0.0004463274119037362]] :final_ess 1.3290677552455787}]
+  [{:initial_particles [[1.0 2.0] [0.0 -1.0]] :transition_fn {:type "linear" :params {:A [[1.0 0.1] [0.0 1.0]] :Q [[0.1 0.0] [0.0 0.2]]}} :observations [1.0 1.5]}
+   {:results [{:state_estimate [0.929662408291711 1.0447215323676642] :covariance [[0.6835833045888016 1.6174168570396157] [1.6174168570396157 3.8269473111394126]] :ess 1.9258133149197658 :log_marginal_likelihood -1.2825906144398498} {:state_estimate [1.3660262316410425 2.300126855364282] :covariance [[0.3058757207266948 0.6888764620879433] [0.6888764620879433 1.551449650503058]] :ess 1.167824027926101 :log_marginal_likelihood -2.634696972795666}] :final_estimate [1.3660262316410425 2.300126855364282] :final_covariance [[0.3058757207266948 0.6888764620879433] [0.6888764620879433 1.551449650503058]] :final_ess 1.167824027926101}]
+  [{:initial_particles [[1]] :transition_fn {:type "linear" :params {:A [[2]] :Q [[0]]}} :likelihood_fn {:type "gaussian" :params {:std 0}} :observations [1 2]}
+   {:results [{:state_estimate [2.0] :covariance [[0.0]] :ess 1.0 :log_marginal_likelihood 0.0} {:state_estimate [4.0] :covariance [[0.0]] :ess 1.0 :log_marginal_likelihood 0.0}] :final_estimate [4.0] :final_covariance [[0.0]] :final_ess 1.0}]
+  [{:initial_particles [[-2.0] [-1.0] [0.0] [1.0] [2.0]] :likelihood_fn {:type "bimodal" :params {:mean1 -1 :std1 0.5 :mean2 1.5 :weight1 0.3}} :observations [0 0] :seed 1099511627776}
+   {:results [{:state_estimate [0.4049344506856486] :covariance [[1.5355840941490406]] :ess 4.567811290973055 :log_marginal_likelihood -1.6098068114581205} {:state_estimate [0.37687380079745303] :covariance [[1.873842162313109]] :ess 4.1512515196421145 :log_marginal_likelihood -3.1739358849543398}] :final_estimate [0.37687380079745303] :final_covariance [[1.873842162313109]] :final_ess 4.1512515196421145}]
+  [{:initial_particles [[-2.0] [-1.0] [0.0] [1.0] [2.0]] :likelihood_fn {:type "bimodal" :params {}} :observations [0.0]}
+   {:results [{:state_estimate [0.12130274277083675] :covariance [[2.2540767267035386]] :ess 2.7819903633111087 :log_marginal_likelihood -3.2932374711118197}] :final_estimate [0.12130274277083675] :final_covariance [[2.2540767267035386]] :final_ess 2.7819903633111087}]
+  [{:initial_particles [[0.1 0.0] [0.2 0.1] [-0.1 0.3]] :transition_fn {:type "nonlinear" :params {:Q [[0.01] [0.02]] :dt 0.2}} :observations [[0.1] [0.2 9]]}
+   {:results [{:state_estimate [0.10398874610026004 0.03362698852269866] :covariance [[0.03133179367251696 -0.057595996466174686] [-0.057595996466174686 0.13424994069804458]] :ess 2.9996531656789287 :log_marginal_likelihood -0.93467034562596} {:state_estimate [0.10157964318895345 -0.2778762271406072] :covariance [[0.004685406601215276 -0.044584773246033424] [-0.044584773246033424 0.43043188760678097]] :ess 2.998931655671213 :log_marginal_likelihood -1.8608283200804903}] :final_estimate [0.10157964318895345 -0.2778762271406072] :final_covariance [[0.004685406601215276 -0.044584773246033424] [-0.044584773246033424 0.43043188760678097]] :final_ess 2.998931655671213}]
+  [{:initial_particles [[0.1 0.0 1.0] [0.2 0.1 2.0]] :transition_fn {:type "nonlinear"} :observations [[]]}
+   {:results [{:state_estimate [0.2205391368320341 -0.06555330957095157 1.5470955235075843] :covariance [[0.07236745073878528 0.10747651605353901 -0.1327444174282535] [0.10747651605353903 0.15961874275081755 -0.19714536528642745] [-0.1327444174282535 -0.19714536528642745 0.2434945569931815]] :ess 1.9918379883452775 :log_marginal_likelihood -0.9814912799326646}] :final_estimate [0.2205391368320341 -0.06555330957095157 1.5470955235075843] :final_covariance [[0.07236745073878528 0.10747651605353901 -0.1327444174282535] [0.10747651605353903 0.15961874275081755 -0.19714536528642745] [-0.1327444174282535 -0.19714536528642745 0.2434945569931815]] :final_ess 1.9918379883452775}]
+  [{:transition_fn {:type "nonlinear"}}
+   {:results [{:state_estimate [1.2236240970612389] :covariance [[0.4226719409253066]] :ess 2.915487344377204 :log_marginal_likelihood -1.1703797032041532}] :final_estimate [1.2236240970612389] :final_covariance [[0.4226719409253066]] :final_ess 2.915487344377204}]]
+ :refused
+ [[{:initial_particles nil}
+   "Missing required field: initial_particles"]
+  [{:initial_particles [[1000.0]] :transition_fn {:type "linear" :params {:Q [[0.0]]}} :likelihood_fn {:type "gaussian" :params {:std 1e-10}} :observations [0.0]}
+   "all weights are zero"]
+  [{:initial_particles [[1e+308]] :transition_fn {:type "linear" :params {:A [[10.0]]}}}
+   "non-finite particles detected"]
+  [{:initial_particles 5}
+   "initial_particles must be a list"]
+  [{:initial_particles [[1.0 2.0]]}
+   "transition A row must have 2 elements"]
+  [{:transition_fn nil}
+   "Missing required field: transition_fn"]
+  [{:seed 42.5}
+   "seed must be an integer"]
+  [{:seed "x"}
+   "seed must be an integer"]
+  [{:initial_particles []}
+   "initial_particles must be a non-empty list"]
+  [{:initial_particles [[]]}
+   "particle dimension must be >= 1"]
+  [{:initial_particles [[1.0 2.0] [3.0]]}
+   "initial_particles[1] has inconsistent dimension"]
+  [{:initial_particles [[1.0] ["abc"]]}
+   "initial_particles[1] contains non-numeric value"]
+  [{:initial_particles [[1.0] [##Inf]]}
+   "initial_particles[1] contains non-finite value"]
+  [{:initial_particles [[1.0] 2.0]}
+   "initial_particles[1] must be a list"]
+  [{:transition_fn 5}
+   "transition_fn must be a dict"]
+  [{:transition_fn {:type "x"}}
+   "unknown transition_fn type: x"]
+  [{:transition_fn {:params []}}
+   "transition_fn.params must be a dict"]
+  [{:transition_fn {:type "linear" :params {:A []}}}
+   "linear transition A must be a non-empty list"]
+  [{:transition_fn {:type "linear" :params {:Q []}}}
+   "linear transition Q must be a non-empty list"]
+  [{:transition_fn {:type "linear" :params {:A [[1.0 2.0]]}}}
+   "transition A row must have 1 elements"]
+  [{:transition_fn {:type "linear" :params {:Q [[]]}}}
+   "transition Q row must have at least 1 element"]
+  [{:transition_fn {:type "nonlinear" :params {:dynamics "x"}}}
+   "unknown nonlinear dynamics: x"]
+  [{:likelihood_fn 5}
+   "likelihood_fn must be a dict"]
+  [{:likelihood_fn {:type "x"}}
+   "unknown likelihood_fn type: x"]
+  [{:likelihood_fn {:params 3}}
+   "likelihood_fn.params must be a dict"]
+  [{:observations []}
+   "observations must be a non-empty list"]
+  [{:observations [##Inf]}
+   "observations[0] must be finite"]
+  [{:observations [["a"]]}
+   "observations[0] contains non-numeric value"]
+  [{:observations [[##Inf]]}
+   "observations[0] contains non-finite value"]
+  [{:observations ["a"]}
+   "observations[0] must be a number or list"]]}

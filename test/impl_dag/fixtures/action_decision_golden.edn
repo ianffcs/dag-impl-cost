@@ -1,0 +1,908 @@
+[["no-policy-returns-nil" {:result nil, :appended []}]
+ ["retry-priced-default-scope"
+  {:result
+   {:action :retry,
+    :probability 0.75,
+    :expected-cost-usd 1.0,
+    :sample-size 0,
+    :passed 0,
+    :failed 0,
+    :reason "lowest expected full-path cost meeting success threshold",
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :appended
+   [{"node_id" "n1",
+     "expected_full_path_cost_usd" 1.0,
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "verified_success_probability" 0.75,
+     "scope" "unknown",
+     "evidence_count" 0,
+     "action" "retry",
+     "failure_type" "transient",
+     "recorded_at" "2026-01-02T03:04:05Z",
+     "reason"
+     "lowest expected full-path cost meeting success threshold"}]}]
+ ["failure-key-and-scope"
+  {:result
+   {:action :retry,
+    :probability 0.75,
+    :expected-cost-usd 1.0,
+    :sample-size 0,
+    :passed 0,
+    :failed 0,
+    :reason "lowest expected full-path cost meeting success threshold",
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :appended
+   [{"node_id" "n1",
+     "expected_full_path_cost_usd" 1.0,
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "verified_success_probability" 0.75,
+     "scope" "node",
+     "evidence_count" 0,
+     "action" "retry",
+     "failure_type" "transient",
+     "recorded_at" "2026-01-02T03:04:05Z",
+     "reason"
+     "lowest expected full-path cost meeting success threshold",
+     "failure_key" "fk-1"}]}]
+ ["cheapest-of-retry-and-repair"
+  {:result
+   {:action :retry,
+    :probability 0.75,
+    :expected-cost-usd 1.0,
+    :sample-size 0,
+    :passed 0,
+    :failed 0,
+    :reason "lowest expected full-path cost meeting success threshold",
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :appended
+   [{"node_id" "n1",
+     "expected_full_path_cost_usd" 1.0,
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "verified_success_probability" 0.75,
+     "scope" "node",
+     "evidence_count" 0,
+     "action" "retry",
+     "failure_type" "transient",
+     "recorded_at" "2026-01-02T03:04:05Z",
+     "reason"
+     "lowest expected full-path cost meeting success threshold"}]}]
+ ["no-cost-estimate-stops"
+  {:result
+   {:action :stop,
+    :reason "eligible actions have no full-path cost estimate",
+    :minimum-success-probability 0.65,
+    :max-expected-full-path-cost-usd nil,
+    :estimates
+    [{:action :retry,
+      :probability 0.25,
+      :expected-cost-usd nil,
+      :sample-size 0,
+      :passed 0,
+      :failed 0}],
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :appended
+   [{"action" "stop",
+     "reason" "eligible actions have no full-path cost estimate",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "node_id" "n1",
+     "scope" "unknown",
+     "failure_type" "transient",
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "recorded_at" "2026-01-02T03:04:05Z"}]}]
+ ["empty-candidates-stops"
+  {:result
+   {:action :stop,
+    :reason "no eligible actions",
+    :minimum-success-probability 0.65,
+    :max-expected-full-path-cost-usd nil,
+    :estimates [],
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :appended
+   [{"node_id" "n1",
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "scope" "unknown",
+     "action" "stop",
+     "failure_type" "implementation",
+     "recorded_at" "2026-01-02T03:04:05Z",
+     "reason" "no eligible actions",
+     "failure_key" "fk-2"}]}]
+ ["default-priors-below-threshold-stop"
+  {:result
+   {:action :stop,
+    :reason
+    "no eligible action meets minimum verified-success probability",
+    :minimum-success-probability 0.65,
+    :max-expected-full-path-cost-usd nil,
+    :estimates
+    [{:action :retry,
+      :probability 0.25,
+      :expected-cost-usd 1.0,
+      :sample-size 0,
+      :passed 0,
+      :failed 0}],
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :appended
+   [{"action" "stop",
+     "reason"
+     "no eligible action meets minimum verified-success probability",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "node_id" "n1",
+     "scope" "unknown",
+     "failure_type" "transient",
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "recorded_at" "2026-01-02T03:04:05Z"}]}]
+ ["cost-ceiling-stops"
+  {:result
+   {:action :stop,
+    :reason
+    "no eligible action meets probability threshold and cost ceiling",
+    :minimum-success-probability 0.65,
+    :max-expected-full-path-cost-usd 0.5,
+    :estimates
+    [{:action :retry,
+      :probability 0.75,
+      :expected-cost-usd 1.0,
+      :sample-size 0,
+      :passed 0,
+      :failed 0}],
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :appended
+   [{"node_id" "n1",
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "max_expected_full_path_cost_usd" 0.5,
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "scope" "unknown",
+     "action" "stop",
+     "failure_type" "transient",
+     "recorded_at" "2026-01-02T03:04:05Z",
+     "reason"
+     "no eligible action meets probability threshold and cost ceiling"}]}]
+ ["invalid-policy-stops"
+  {:result
+   {:action :stop,
+    :reason "invalid probability, prior, or cost ceiling policy",
+    :minimum-success-probability 2.0,
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :appended
+   [{"action" "stop",
+     "reason" "invalid probability, prior, or cost ceiling policy",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "node_id" "n1",
+     "scope" "unknown",
+     "failure_type" "transient",
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "recorded_at" "2026-01-02T03:04:05Z"}]}]
+ ["persisted-evidence-filters-rows"
+  {:result
+   {:action :stop,
+    :reason
+    "no eligible action meets minimum verified-success probability",
+    :minimum-success-probability 0.65,
+    :max-expected-full-path-cost-usd nil,
+    :estimates
+    [{:action :retry,
+      :probability 0.5714285714285714,
+      :expected-cost-usd 2.0,
+      :sample-size 3,
+      :passed 3,
+      :failed 0}],
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :appended
+   [{"action" "stop",
+     "reason"
+     "no eligible action meets minimum verified-success probability",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "node_id" "n1",
+     "scope" "node",
+     "failure_type" "transient",
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "recorded_at" "2026-01-02T03:04:05Z"}]}]
+ ["opts-evidence-precedes-persisted"
+  {:result
+   {:action :stop,
+    :reason
+    "no eligible action meets minimum verified-success probability",
+    :minimum-success-probability 0.65,
+    :max-expected-full-path-cost-usd nil,
+    :estimates
+    [{:action :retry,
+      :probability 0.5714285714285714,
+      :expected-cost-usd 3.0,
+      :sample-size 3,
+      :passed 3,
+      :failed 0}],
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :appended
+   [{"action" "stop",
+     "reason"
+     "no eligible action meets minimum verified-success probability",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "node_id" "n1",
+     "scope" "node",
+     "failure_type" "transient",
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "recorded_at" "2026-01-02T03:04:05Z"}]}]
+ ["manager-agrees"
+  {:result
+   {:action :retry,
+    :probability 0.75,
+    :expected-cost-usd 1.0,
+    :sample-size 0,
+    :passed 0,
+    :failed 0,
+    :reason "lowest expected full-path cost meeting success threshold",
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :manager-context
+   {:role "manager",
+    :artifacts [],
+    :history [],
+    :revision
+    {"id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "digest"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "parent" nil,
+     "dag"
+     {"nodes"
+      [{"id" "n1", "deps" [], "writes" [], "brief" "brief n1"}]},
+     "routing"
+     {"dispatch_mode" "parallel",
+      "verification_model" "verifier",
+      "decisions"
+      {"n1"
+       {"needs_plan" false,
+        "exec_model" "exec-0",
+        "time_estimates" {"cost" 15, "fast" 5},
+        "cost_estimate"
+        {"status" "estimated", "usd" 0.1, "basis" "test"}}}},
+     "review"
+     {"decision" "accept",
+      "digest"
+      "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20"}},
+    :attempts nil,
+    :passes nil,
+    :accepted {},
+    :limits {"max_forward_rounds" 8},
+    :revision-id
+    "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+    :node-id "n1",
+    :failure-type "transient",
+    :candidates ["retry"]},
+   :appended
+   [{"node_id" "n1",
+     "expected_full_path_cost_usd" 1.0,
+     "manager_role" "manager",
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "verified_success_probability" 0.75,
+     "scope" "unknown",
+     "evidence_count" 0,
+     "action" "retry",
+     "manager_action" "retry",
+     "manager_route" {"provider" "mp", "model" "mm"},
+     "failure_type" "transient",
+     "recorded_at" "2026-01-02T03:04:05Z",
+     "reason"
+     "lowest expected full-path cost meeting success threshold",
+     "failure_key" "fk-3"}]}]
+ ["manager-agrees-no-route"
+  {:result
+   {:action :retry,
+    :probability 0.75,
+    :expected-cost-usd 1.0,
+    :sample-size 0,
+    :passed 0,
+    :failed 0,
+    :reason "lowest expected full-path cost meeting success threshold",
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :manager-context
+   {:role "manager",
+    :artifacts [],
+    :history [],
+    :revision
+    {"id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "digest"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "parent" nil,
+     "dag"
+     {"nodes"
+      [{"id" "n1", "deps" [], "writes" [], "brief" "brief n1"}]},
+     "routing"
+     {"dispatch_mode" "parallel",
+      "verification_model" "verifier",
+      "decisions"
+      {"n1"
+       {"needs_plan" false,
+        "exec_model" "exec-0",
+        "time_estimates" {"cost" 15, "fast" 5},
+        "cost_estimate"
+        {"status" "estimated", "usd" 0.1, "basis" "test"}}}},
+     "review"
+     {"decision" "accept",
+      "digest"
+      "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20"}},
+    :attempts nil,
+    :passes nil,
+    :accepted {},
+    :limits {"max_forward_rounds" 8},
+    :revision-id
+    "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+    :node-id "n1",
+    :failure-type "transient",
+    :candidates ["retry"]},
+   :appended
+   [{"node_id" "n1",
+     "expected_full_path_cost_usd" 1.0,
+     "manager_role" "manager",
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "verified_success_probability" 0.75,
+     "scope" "unknown",
+     "evidence_count" 0,
+     "action" "retry",
+     "manager_action" "retry",
+     "manager_route" nil,
+     "failure_type" "transient",
+     "recorded_at" "2026-01-02T03:04:05Z",
+     "reason"
+     "lowest expected full-path cost meeting success threshold"}]}]
+ ["manager-conflicts-with-cost-selection"
+  {:error "manager action conflicts with deterministic cost policy",
+   :manager-context
+   {:role "manager",
+    :artifacts [],
+    :history [],
+    :revision
+    {"id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "digest"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "parent" nil,
+     "dag"
+     {"nodes"
+      [{"id" "n1", "deps" [], "writes" [], "brief" "brief n1"}]},
+     "routing"
+     {"dispatch_mode" "parallel",
+      "verification_model" "verifier",
+      "decisions"
+      {"n1"
+       {"needs_plan" false,
+        "exec_model" "exec-0",
+        "time_estimates" {"cost" 15, "fast" 5},
+        "cost_estimate"
+        {"status" "estimated", "usd" 0.1, "basis" "test"}}}},
+     "review"
+     {"decision" "accept",
+      "digest"
+      "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20"}},
+    :attempts nil,
+    :passes nil,
+    :accepted {},
+    :limits {"max_forward_rounds" 8},
+    :revision-id
+    "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+    :node-id "n1",
+    :failure-type "transient",
+    :candidates ["retry" "repair"]},
+   :appended []}]
+ ["manager-kind-on-stop-selection-conflicts"
+  {:error "manager action conflicts with deterministic cost policy",
+   :manager-context
+   {:role "manager",
+    :artifacts [],
+    :history [],
+    :revision
+    {"id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "digest"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "parent" nil,
+     "dag"
+     {"nodes"
+      [{"id" "n1", "deps" [], "writes" [], "brief" "brief n1"}]},
+     "routing"
+     {"dispatch_mode" "parallel",
+      "verification_model" "verifier",
+      "decisions"
+      {"n1"
+       {"needs_plan" false,
+        "exec_model" "exec-0",
+        "time_estimates" {"cost" 15, "fast" 5},
+        "cost_estimate"
+        {"status" "estimated", "usd" 0.1, "basis" "test"}}}},
+     "review"
+     {"decision" "accept",
+      "digest"
+      "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20"}},
+    :attempts nil,
+    :passes nil,
+    :accepted {},
+    :limits {"max_forward_rounds" 8},
+    :revision-id
+    "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+    :node-id "n1",
+    :failure-type "transient",
+    :candidates ["retry"]},
+   :appended []}]
+ ["manager-kind-not-a-candidate"
+  {:error "manager action kind is not authorized",
+   :manager-context
+   {:role "manager",
+    :artifacts [],
+    :history [],
+    :revision
+    {"id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "digest"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "parent" nil,
+     "dag"
+     {"nodes"
+      [{"id" "n1", "deps" [], "writes" [], "brief" "brief n1"}]},
+     "routing"
+     {"dispatch_mode" "parallel",
+      "verification_model" "verifier",
+      "decisions"
+      {"n1"
+       {"needs_plan" false,
+        "exec_model" "exec-0",
+        "time_estimates" {"cost" 15, "fast" 5},
+        "cost_estimate"
+        {"status" "estimated", "usd" 0.1, "basis" "test"}}}},
+     "review"
+     {"decision" "accept",
+      "digest"
+      "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20"}},
+    :attempts nil,
+    :passes nil,
+    :accepted {},
+    :limits {"max_forward_rounds" 8},
+    :revision-id
+    "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+    :node-id "n1",
+    :failure-type "transient",
+    :candidates ["retry"]},
+   :appended []}]
+ ["manager-stale-revision"
+  {:error "manager action is malformed or bound to a stale revision",
+   :manager-context
+   {:role "manager",
+    :artifacts [],
+    :history [],
+    :revision
+    {"id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "digest"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "parent" nil,
+     "dag"
+     {"nodes"
+      [{"id" "n1", "deps" [], "writes" [], "brief" "brief n1"}]},
+     "routing"
+     {"dispatch_mode" "parallel",
+      "verification_model" "verifier",
+      "decisions"
+      {"n1"
+       {"needs_plan" false,
+        "exec_model" "exec-0",
+        "time_estimates" {"cost" 15, "fast" 5},
+        "cost_estimate"
+        {"status" "estimated", "usd" 0.1, "basis" "test"}}}},
+     "review"
+     {"decision" "accept",
+      "digest"
+      "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20"}},
+    :attempts nil,
+    :passes nil,
+    :accepted {},
+    :limits {"max_forward_rounds" 8},
+    :revision-id
+    "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+    :node-id "n1",
+    :failure-type "transient",
+    :candidates ["retry"]},
+   :appended []}]
+ ["manager-not-called-without-candidates"
+  {:result
+   {:action :stop,
+    :reason "no eligible actions",
+    :minimum-success-probability 0.65,
+    :max-expected-full-path-cost-usd nil,
+    :estimates [],
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :appended
+   [{"action" "stop",
+     "reason" "no eligible actions",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "node_id" "n1",
+     "scope" "unknown",
+     "failure_type" "implementation",
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "recorded_at" "2026-01-02T03:04:05Z"}]}]
+ ["manager-action-cap-counts-manager-rows-only-below"
+  {:result
+   {:action :retry,
+    :probability 0.75,
+    :expected-cost-usd 1.0,
+    :sample-size 0,
+    :passed 0,
+    :failed 0,
+    :reason "lowest expected full-path cost meeting success threshold",
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :manager-context
+   {:role "manager",
+    :artifacts [],
+    :history [],
+    :revision
+    {"id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "digest"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "parent" nil,
+     "dag"
+     {"nodes"
+      [{"id" "n1", "deps" [], "writes" [], "brief" "brief n1"}]},
+     "routing"
+     {"dispatch_mode" "parallel",
+      "verification_model" "verifier",
+      "decisions"
+      {"n1"
+       {"needs_plan" false,
+        "exec_model" "exec-0",
+        "time_estimates" {"cost" 15, "fast" 5},
+        "cost_estimate"
+        {"status" "estimated", "usd" 0.1, "basis" "test"}}}},
+     "review"
+     {"decision" "accept",
+      "digest"
+      "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20"}},
+    :attempts nil,
+    :passes nil,
+    :accepted {},
+    :limits {"max_forward_rounds" 8},
+    :revision-id
+    "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+    :node-id "n1",
+    :failure-type "transient",
+    :candidates ["retry"]},
+   :appended
+   [{"node_id" "n1",
+     "expected_full_path_cost_usd" 1.0,
+     "manager_role" "manager",
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "verified_success_probability" 0.75,
+     "scope" "unknown",
+     "evidence_count" 0,
+     "action" "retry",
+     "manager_action" "retry",
+     "manager_route" nil,
+     "failure_type" "transient",
+     "recorded_at" "2026-01-02T03:04:05Z",
+     "reason"
+     "lowest expected full-path cost meeting success threshold"}]}]
+ ["manager-action-cap-reached"
+  {:error "coordination action cap reached",
+   :manager-context
+   {:role "manager",
+    :artifacts [],
+    :history [],
+    :revision
+    {"id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "digest"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "parent" nil,
+     "dag"
+     {"nodes"
+      [{"id" "n1", "deps" [], "writes" [], "brief" "brief n1"}]},
+     "routing"
+     {"dispatch_mode" "parallel",
+      "verification_model" "verifier",
+      "decisions"
+      {"n1"
+       {"needs_plan" false,
+        "exec_model" "exec-0",
+        "time_estimates" {"cost" 15, "fast" 5},
+        "cost_estimate"
+        {"status" "estimated", "usd" 0.1, "basis" "test"}}}},
+     "review"
+     {"decision" "accept",
+      "digest"
+      "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20"}},
+    :attempts nil,
+    :passes nil,
+    :accepted {},
+    :limits {"max_forward_rounds" 8},
+    :revision-id
+    "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+    :node-id "n1",
+    :failure-type "transient",
+    :candidates ["retry"]},
+   :appended []}]
+ ["manager-default-attempt-cap-31-ok"
+  {:result
+   {:action :retry,
+    :probability 0.75,
+    :expected-cost-usd 1.0,
+    :sample-size 0,
+    :passed 0,
+    :failed 0,
+    :reason "lowest expected full-path cost meeting success threshold",
+    :decision-id "00000000-0000-0000-0000-000000000001"},
+   :manager-context
+   {:role "manager",
+    :artifacts [],
+    :history [],
+    :revision
+    {"id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "digest"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "parent" nil,
+     "dag"
+     {"nodes"
+      [{"id" "n1", "deps" [], "writes" [], "brief" "brief n1"}]},
+     "routing"
+     {"dispatch_mode" "parallel",
+      "verification_model" "verifier",
+      "decisions"
+      {"n1"
+       {"needs_plan" false,
+        "exec_model" "exec-0",
+        "time_estimates" {"cost" 15, "fast" 5},
+        "cost_estimate"
+        {"status" "estimated", "usd" 0.1, "basis" "test"}}}},
+     "review"
+     {"decision" "accept",
+      "digest"
+      "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20"}},
+    :attempts
+    ({"id" "a17"}
+     {"id" "a28"}
+     {"id" "a24"}
+     {"id" "a3"}
+     {"id" "a26"}
+     {"id" "a25"}
+     {"id" "a29"}
+     {"id" "a9"}
+     {"id" "a15"}
+     {"id" "a22"}
+     {"id" "a19"}
+     {"id" "a7"}
+     {"id" "a6"}
+     {"id" "a23"}
+     {"id" "a8"}
+     {"id" "a11"}
+     {"id" "a27"}
+     {"id" "a13"}
+     {"id" "a4"}
+     {"id" "a30"}
+     {"id" "a1"}
+     {"id" "a12"}
+     {"id" "a5"}
+     {"id" "a16"}
+     {"id" "a0"}
+     {"id" "a14"}
+     {"id" "a18"}
+     {"id" "a2"}
+     {"id" "a20"}
+     {"id" "a21"}
+     {"id" "a10"}),
+    :passes nil,
+    :accepted {},
+    :limits {"max_forward_rounds" 8},
+    :revision-id
+    "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+    :node-id "n1",
+    :failure-type "transient",
+    :candidates ["retry"]},
+   :appended
+   [{"node_id" "n1",
+     "expected_full_path_cost_usd" 1.0,
+     "manager_role" "manager",
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "verified_success_probability" 0.75,
+     "scope" "unknown",
+     "evidence_count" 0,
+     "action" "retry",
+     "manager_action" "retry",
+     "manager_route" nil,
+     "failure_type" "transient",
+     "recorded_at" "2026-01-02T03:04:05Z",
+     "reason"
+     "lowest expected full-path cost meeting success threshold"}]}]
+ ["manager-default-attempt-cap-32-refused"
+  {:error "coordination attempt cap reached",
+   :manager-context
+   {:role "manager",
+    :artifacts [],
+    :history [],
+    :revision
+    {"id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "digest"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "parent" nil,
+     "dag"
+     {"nodes"
+      [{"id" "n1", "deps" [], "writes" [], "brief" "brief n1"}]},
+     "routing"
+     {"dispatch_mode" "parallel",
+      "verification_model" "verifier",
+      "decisions"
+      {"n1"
+       {"needs_plan" false,
+        "exec_model" "exec-0",
+        "time_estimates" {"cost" 15, "fast" 5},
+        "cost_estimate"
+        {"status" "estimated", "usd" 0.1, "basis" "test"}}}},
+     "review"
+     {"decision" "accept",
+      "digest"
+      "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20"}},
+    :attempts
+    ({"id" "a17"}
+     {"id" "a28"}
+     {"id" "a24"}
+     {"id" "a3"}
+     {"id" "a26"}
+     {"id" "a25"}
+     {"id" "a29"}
+     {"id" "a9"}
+     {"id" "a15"}
+     {"id" "a22"}
+     {"id" "a19"}
+     {"id" "a7"}
+     {"id" "a6"}
+     {"id" "a23"}
+     {"id" "a8"}
+     {"id" "a31"}
+     {"id" "a11"}
+     {"id" "a27"}
+     {"id" "a13"}
+     {"id" "a4"}
+     {"id" "a30"}
+     {"id" "a1"}
+     {"id" "a12"}
+     {"id" "a5"}
+     {"id" "a16"}
+     {"id" "a0"}
+     {"id" "a14"}
+     {"id" "a18"}
+     {"id" "a2"}
+     {"id" "a20"}
+     {"id" "a21"}
+     {"id" "a10"}),
+    :passes nil,
+    :accepted {},
+    :limits {"max_forward_rounds" 8},
+    :revision-id
+    "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+    :node-id "n1",
+    :failure-type "transient",
+    :candidates ["retry"]},
+   :appended []}]
+ ["manager-manifest-attempt-limit-overrides-default"
+  {:error "coordination attempt cap reached",
+   :manager-context
+   {:role "manager",
+    :artifacts [],
+    :history [],
+    :revision
+    {"id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "digest"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "parent" nil,
+     "dag"
+     {"nodes"
+      [{"id" "n1", "deps" [], "writes" [], "brief" "brief n1"}]},
+     "routing"
+     {"dispatch_mode" "parallel",
+      "verification_model" "verifier",
+      "decisions"
+      {"n1"
+       {"needs_plan" false,
+        "exec_model" "exec-0",
+        "time_estimates" {"cost" 15, "fast" 5},
+        "cost_estimate"
+        {"status" "estimated", "usd" 0.1, "basis" "test"}}}},
+     "review"
+     {"decision" "accept",
+      "digest"
+      "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20"}},
+    :attempts ({"id" "a0"} {"id" "a1"}),
+    :passes nil,
+    :accepted {},
+    :limits {"max_forward_rounds" 8},
+    :revision-id
+    "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+    :node-id "n1",
+    :failure-type "transient",
+    :candidates ["retry"]},
+   :appended []}]
+ ["conflict-consumes-no-uuid-then-next-call-gets-first-uuid"
+  {:error "manager action conflicts with deterministic cost policy",
+   :manager-context
+   {:role "manager",
+    :artifacts [],
+    :history [],
+    :revision
+    {"id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "digest"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "parent" nil,
+     "dag"
+     {"nodes"
+      [{"id" "n1", "deps" [], "writes" [], "brief" "brief n1"}]},
+     "routing"
+     {"dispatch_mode" "parallel",
+      "verification_model" "verifier",
+      "decisions"
+      {"n1"
+       {"needs_plan" false,
+        "exec_model" "exec-0",
+        "time_estimates" {"cost" 15, "fast" 5},
+        "cost_estimate"
+        {"status" "estimated", "usd" 0.1, "basis" "test"}}}},
+     "review"
+     {"decision" "accept",
+      "digest"
+      "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20"}},
+    :attempts nil,
+    :passes nil,
+    :accepted {},
+    :limits {"max_forward_rounds" 8},
+    :revision-id
+    "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+    :node-id "n1",
+    :failure-type "transient",
+    :candidates ["retry" "repair"]},
+   :appended
+   [{"node_id" "n1",
+     "expected_full_path_cost_usd" 1.0,
+     "decision_id" "00000000-0000-0000-0000-000000000001",
+     "revision_id"
+     "5ddc82170c9607c3c7cfd13c4bfefd248e6538c8a8be6203aed4bb3110cdfe20",
+     "verified_success_probability" 0.75,
+     "scope" "unknown",
+     "evidence_count" 0,
+     "action" "retry",
+     "failure_type" "transient",
+     "recorded_at" "2026-01-02T03:04:05Z",
+     "reason"
+     "lowest expected full-path cost meeting success threshold"}],
+   :then
+   {:result
+    {:action :retry,
+     :probability 0.75,
+     :expected-cost-usd 1.0,
+     :sample-size 0,
+     :passed 0,
+     :failed 0,
+     :reason
+     "lowest expected full-path cost meeting success threshold",
+     :decision-id "00000000-0000-0000-0000-000000000001"}}}]]

@@ -1,0 +1,103 @@
+{
+  "description": "laya_contract.py contract tables and verdict parsing \u2014 golden expected values captured from the Python oracle",
+  "source_contract": "laya_contract.py: PROFILES/STRATEGIES/TIME_BUCKETS/DISPATCH_MODES/COST_ESTIMATE_STATUSES/DOMAINS/SIZES/LEVELS/BET_OUTCOMES consts; parse_verdict",
+  "captured_from": "Python golden oracle-clojure-port (detached 83cf45a + OBS-09 patch), 2026-11-14",
+  "consts": {
+    "PROFILES": [
+      "cost",
+      "fast"
+    ],
+    "STRATEGIES": [
+      "single-node",
+      "vertical",
+      "risk-first"
+    ],
+    "TIME_BUCKETS": [
+      5,
+      15,
+      30,
+      60
+    ],
+    "DISPATCH_MODES": [
+      "parallel",
+      "serial"
+    ],
+    "COST_ESTIMATE_STATUSES": [
+      "estimated",
+      "unavailable"
+    ],
+    "DOMAINS": [
+      "api",
+      "ui",
+      "fullstack",
+      "refactor",
+      "infra",
+      "docs",
+      "data",
+      "other"
+    ],
+    "SIZES": [
+      "xs",
+      "s",
+      "m",
+      "l",
+      "xl"
+    ],
+    "LEVELS": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "BET_OUTCOMES": [
+      "good",
+      "wrong"
+    ]
+  },
+  "verdict_cases": [
+    {
+      "name": "verdict_ok",
+      "input": {
+        "implemented": true,
+        "evidence": "tests pass",
+        "issues": []
+      },
+      "expected": {
+        "implemented": true,
+        "evidence": "tests pass",
+        "issues": []
+      }
+    },
+    {
+      "name": "verdict_no_implemented",
+      "input": {
+        "evidence": "x"
+      },
+      "expected_error": "VerdictError: verdict must carry an implemented boolean"
+    },
+    {
+      "name": "verdict_empty_evidence",
+      "input": {
+        "implemented": true,
+        "evidence": "  ",
+        "issues": []
+      },
+      "expected_error": "VerdictError: verdict must provide non-empty evidence and an issues list"
+    },
+    {
+      "name": "verdict_object_evidence",
+      "input": {
+        "implemented": true,
+        "evidence": {
+          "a": 1
+        },
+        "issues": []
+      },
+      "expected_error": "VerdictError: verdict must provide non-empty evidence and an issues list"
+    },
+    {
+      "name": "verdict_not_object",
+      "input": "nope",
+      "expected_error": "VerdictError: verdict must be a JSON object"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "description": "run_store.py durable attempt identity, dedupe, partial-write and replay contracts",
+  "identity": {
+    "accepted_node_ids": [
+      "a"
+    ],
+    "accepted_state": "done",
+    "failed_state": "failed",
+    "metrics_rows": [
+      {
+        "node_id": "a",
+        "stage": "exec",
+        "input_tokens": 10,
+        "cost_usd": 0.02
+      },
+      {
+        "node_id": "a",
+        "stage": "exec",
+        "input_tokens": 4,
+        "cost_usd": 0.01
+      }
+    ]
+  },
+  "dedupe": {
+    "expected_error": "RunStoreError: node node has an unresolved running attempt",
+    "recover_ids": [
+      "<ATTEMPT-UUID>"
+    ],
+    "running_state": "running"
+  },
+  "partial_write": {
+    "expected_error": "RunStoreError: artifact is missing or escapes attempt directory: missing.md"
+  },
+  "replay": {
+    "expected_error": "RunStoreError: attempt revision is obsolete",
+    "accepted_after_revision_change": {},
+    "attempts_retained": 1
+  },
+  "source_contract": "run_store.RunStore begin_attempt/finish_attempt/accept_attempt/recover/metrics",
+  "captured_from": "Python golden oracle-clojure-port (detached 83cf45a + OBS-09 patch), 2026-11-14"
+}

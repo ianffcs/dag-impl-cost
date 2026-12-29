@@ -1,0 +1,42 @@
+{
+  "description": "artifact_gc.py retention removal sets (terminal+unpinned+past-grace only, dry-run default)",
+  "retention_dry_run": {
+    "dry_run": true,
+    "reclaimable_attempts": [
+      "<ATTEMPT-UUID>"
+    ],
+    "reclaimed_attempts": [],
+    "deleted_files": [],
+    "discarded_payload_exists": true
+  },
+  "retention_apply": {
+    "dry_run": false,
+    "reclaimed_attempts": [
+      "<ATTEMPT-UUID>"
+    ],
+    "discarded_payload_exists": false,
+    "pinned_payloads_exist": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "corrupt_root": {
+    "expected_error_type": "RunStoreError",
+    "message_prefix": "corrupt attempt dependency reference",
+    "target_payload_exists": true
+  },
+  "grace": {
+    "reclaimed_attempts": [
+      "<ATTEMPT-UUID>"
+    ],
+    "old_payload_exists": false,
+    "fresh_payload_exists": true
+  },
+  "invalid_grace": {
+    "expected_error": "ValueError: grace_seconds must be non-negative"
+  },
+  "source_contract": "artifact_gc.ArtifactCollector.collect",
+  "captured_from": "Python golden oracle (detached 83cf45a + OBS-09 patch), 2026-11-14"
+}

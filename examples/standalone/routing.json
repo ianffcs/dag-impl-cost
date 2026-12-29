@@ -1,0 +1,27 @@
+{
+  "dispatch_mode": "serial",
+  "verification_model": "standalone-verifier-label",
+  "cost_estimate_basis": "Local Python standard-library workers call no priced model.",
+  "decisions": {
+    "draft": {
+      "needs_plan": false,
+      "exec_model": "standalone-executor-label",
+      "time_estimates": {"cost": 5, "fast": 5},
+      "cost_estimate": {
+        "status": "unavailable",
+        "usd": null,
+        "reason": "Local Python worker only; no model call is made, so model cost is unavailable rather than zero."
+      }
+    },
+    "report": {
+      "needs_plan": false,
+      "exec_model": "standalone-executor-label",
+      "time_estimates": {"cost": 5, "fast": 5},
+      "cost_estimate": {
+        "status": "unavailable",
+        "usd": null,
+        "reason": "Local Python worker only; no model call is made, so model cost is unavailable rather than zero."
+      }
+    }
+  }
+}

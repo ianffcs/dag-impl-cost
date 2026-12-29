@@ -1,0 +1,166 @@
+{
+  "success_all_nodes": {
+    "status": "done",
+    "attempt_states": {
+      "producer": [
+        "done"
+      ],
+      "consumer": [
+        "done"
+      ],
+      "__verification__": [
+        "done"
+      ]
+    },
+    "attempt_count": 3,
+    "accepted_nodes": [
+      "consumer",
+      "producer"
+    ],
+    "accepted_attempt_ids": [
+      "<ATTEMPT-UUID>",
+      "<ATTEMPT-UUID>"
+    ],
+    "executed_nodes": [
+      "producer",
+      "consumer"
+    ],
+    "adaptive_repairs": 0,
+    "failure_keys": [],
+    "verification_state": "passed",
+    "diagnoses": [],
+    "execution_order": [
+      "producer",
+      "consumer"
+    ]
+  },
+  "repair_proposal": {
+    "status": "done",
+    "attempt_states": {
+      "producer": [
+        "failed",
+        "done"
+      ],
+      "consumer": [
+        "done"
+      ],
+      "__verification__": [
+        "done"
+      ]
+    },
+    "attempt_count": 4,
+    "accepted_nodes": [
+      "consumer",
+      "producer"
+    ],
+    "accepted_attempt_ids": [
+      "<ATTEMPT-UUID>",
+      "<ATTEMPT-UUID>"
+    ],
+    "executed_nodes": [
+      "consumer",
+      "producer"
+    ],
+    "adaptive_repairs": 1,
+    "failure_keys": [
+      "a08db1836a4dcfb51bb21443d2ad235dfa44d4a8537c96f46b95336005cd984e"
+    ],
+    "verification_state": "passed",
+    "diagnoses": [
+      {
+        "node_id": "producer",
+        "error": "deterministic bad output",
+        "affected": [
+          "producer",
+          "consumer"
+        ],
+        "causes": [
+          "producer"
+        ]
+      }
+    ],
+    "proposer_calls": [
+      {
+        "kind": "failed",
+        "node_id": "producer",
+        "affected": [
+          "producer",
+          "consumer"
+        ]
+      }
+    ],
+    "exec_calls": {
+      "producer": 2,
+      "consumer": 1
+    },
+    "verification_implemented": true
+  },
+  "blocked_descendant": {
+    "status": "failed",
+    "attempt_states": {
+      "producer": [
+        "failed"
+      ]
+    },
+    "attempt_count": 1,
+    "accepted_nodes": [],
+    "accepted_attempt_ids": [],
+    "executed_nodes": [
+      "producer"
+    ],
+    "adaptive_repairs": 0,
+    "failure_keys": [],
+    "verification_state": null,
+    "diagnoses": [
+      {
+        "node_id": "producer",
+        "error": "deterministic bad output",
+        "affected": [
+          "producer",
+          "consumer"
+        ],
+        "causes": [
+          "producer"
+        ]
+      }
+    ],
+    "execution_order": [
+      "producer"
+    ]
+  },
+  "resume_reuses_accepted": {
+    "first_status": "done",
+    "second_status": "done",
+    "execution_order": [
+      "producer",
+      "consumer"
+    ],
+    "attempt_count": 3
+  },
+  "isolated_retry": {
+    "status": "done",
+    "exec_calls": 2,
+    "metric_states": [
+      "failed",
+      "done",
+      "done"
+    ],
+    "first_attempt_input_tokens": 3,
+    "attempt_count": 3
+  },
+  "verifier_rejection": {
+    "statuses": [
+      "rejected",
+      "rejected"
+    ],
+    "proposer_calls": 1,
+    "failure_key_count": 1,
+    "verification_state": "rejected"
+  },
+  "legacy_accepted_reexecuted": {
+    "first_status": "done",
+    "second_status": "done",
+    "exec_calls": 2,
+    "attempt_count": 4
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "description": "impl_dag.py and adaptive_cli.py help-text and exit-code contracts",
+  "impl_dag_help": {
+    "exit_code": 0,
+    "commands": [
+      "catalog,plan,validate,render,run,kimi-cost,deepinfra-candidates,config,judgment-command,adaptive"
+    ]
+  },
+  "impl_dag_no_command": {
+    "exit_code": 2,
+    "stderr_has_usage": true,
+    "stderr_last_line": "impl_dag.py: error: the following arguments are required: command"
+  },
+  "adaptive_help": {
+    "exit_code": 0,
+    "subcommands": [
+      "digest,activate,split,status,gc,run,speculate,promote,reject"
+    ]
+  },
+  "adaptive_no_action": {
+    "exit_code": 2,
+    "stderr_has_usage": true
+  },
+  "error_exit_contract": {
+    "exit_code": 2,
+    "stderr_prefix": "ERROR"
+  },
+  "source_contract": "impl_dag.parser/adaptive_cli._parser argparse surface; FeatureRunError exit-2 contract",
+  "captured_from": "Python golden oracle (detached 83cf45a + OBS-09 patch), 2026-11-14"
+}

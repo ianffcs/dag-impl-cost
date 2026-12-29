@@ -1,0 +1,59 @@
+{
+  "description": "observability/events.py outbox append/dedupe/lock parity and deterministic event identity",
+  "deterministic_event_id": {
+    "run_started": "c353fa61-797a-560a-a3e1-98a72a33ce90",
+    "run_completed": "bd3d95c0-b9a3-5ad0-9a33-f2d29b2ec117",
+    "node_started": "232c03c6-358a-5a54-b44b-1fe50b22cdc2"
+  },
+  "envelope_keys": [
+    "event_id",
+    "event_type",
+    "fact_key",
+    "occurred_at",
+    "payload",
+    "run_id",
+    "schema_version",
+    "sequence_number",
+    "user_id"
+  ],
+  "envelope_identity": {
+    "schema_version": 1,
+    "event_id": "c353fa61-797a-560a-a3e1-98a72a33ce90",
+    "fact_key": "run:feat-1:started",
+    "event_type": "run:feat-1:started",
+    "run_id": "run-uuid",
+    "user_id": "user-1",
+    "sequence_number": 0,
+    "payload": {
+      "feature_id": "feat-1"
+    }
+  },
+  "sanitize_payload": {
+    "feature_id": "feat-1",
+    "input_tokens": 5,
+    "nested": {
+      "keep": "ok"
+    }
+  },
+  "append_dedupe": {
+    "first_sequence": 1,
+    "duplicate_sequence": 1,
+    "event_count": 1,
+    "sequence_numbers": [
+      1
+    ]
+  },
+  "conflicting_fact": {
+    "expected_error_type": "OutboxError",
+    "message_prefix": "fact_key 'run"
+  },
+  "reconcile": {
+    "emitted_count": 1,
+    "emitted_sequence": [
+      1
+    ],
+    "read_count": 1
+  },
+  "source_contract": "observability.events.deterministic_event_id/build_envelope/sanitize_payload/emit_event/reconcile_events",
+  "captured_from": "Python golden oracle (detached 83cf45a + OBS-09 patch), 2026-11-14"
+}

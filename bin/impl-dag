@@ -1,0 +1,148 @@
+#!/bin/sh
+set -eu
+
+root=$(CDPATH= cd -P -- "$(dirname -- "$0")/.." && pwd)
+export IMPL_DAG_HOME="$root"
+if [ -f "$root/lib/impl-dag.capabilities" ]; then
+    capabilities="$root/lib/impl-dag.capabilities"
+    capabilities_module="$root/lib/capabilities.sh"
+else
+    capabilities="$root/scripts/native/impl-dag.capabilities"
+    capabilities_module="$root/scripts/native/capabilities.sh"
+fi
+if [ -f "$capabilities_module" ]; then
+    . "$capabilities_module"
+    have_capabilities=1
+else
+    have_capabilities=
+    printf '%s\n' "impl-dag: Native launch capability module missing at $capabilities_module; native launch disabled." >&2
+fi
+
+case "$(uname -s):$(uname -m)" in
+    Linux:x86_64|Linux:amd64) platform=linux-x86_64 ;;
+    Linux:aarch64|Linux:arm64) platform=linux-aarch64 ;;
+    Darwin:arm64|Darwin:aarch64) platform=macos-aarch64 ;;
+    Darwin:x86_64) platform=macos-x86_64 ;;
+    FreeBSD:amd64|FreeBSD:x86_64) platform=freebsd-x86_64 ;;
+    FreeBSD:aarch64|FreeBSD:arm64) platform=freebsd-aarch64 ;;
+    *) platform=unsupported ;;
+esac
+
+case "${1:-}" in
+    --launcher-platform) printf '%s\n' "$platform"; exit 0 ;;
+esac
+
+if [ -f "$root/lib/impl-dag.jar" ]; then
+    jar="$root/lib/impl-dag.jar"
+    native="$root/lib/native/$platform/impl-dag"
+    identity="$root/lib/native/$platform/impl-dag.identity"
+else
+    jar="$root/target/impl-dag.jar"
+    native="$root/target/impl-dag"
+    identity="$root/target/impl-dag.identity"
+    if [ ! -f "$root/target/impl-dag.platform" ] ||
+        [ "$(cat "$root/target/impl-dag.platform")" != "$platform" ]; then
+        native=
+    fi
+fi
+
+run_jar() {
+    if [ ! -f "$jar" ]; then
+        printf '%s\n' "Missing $jar. Build it with mise run build-jar." >&2
+        exit 1
+    fi
+    if [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/java" ]; then
+        exec "$JAVA_HOME/bin/java" --enable-native-access=ALL-UNNAMED -jar "$jar" "$@"
+    elif command -v java >/dev/null 2>&1; then
+        exec java --enable-native-access=ALL-UNNAMED -jar "$jar" "$@"
+    elif [ "$(uname -s)" = FreeBSD ]; then
+        for version in 25 24 23 22; do
+            java="${IMPL_DAG_FREEBSD_JDK_ROOT:-/usr/local}/openjdk$version/bin/java"
+            if [ -x "$java" ]; then
+                exec "$java" --enable-native-access=ALL-UNNAMED -jar "$jar" "$@"
+            fi
+        done
+    fi
+    printf '%s\n' 'Java 22 or newer is required. Put java on PATH or set JAVA_HOME.' >&2
+    exit 1
+}
+
+# Let the project REPL of this checkout answer, when one is running: it needs no
+# JVM start. Return when it cannot; once the request may be sent, never return.
+run_repl() {
+    client=$root/scripts/repl_eval.clj
+    socket=${XDG_STATE_HOME:-${HOME:-}/.local/state}/dag-impl-cost/nrepl.sock
+    [ -f "$client" ] && [ -S "$socket" ] && command -v bb >/dev/null 2>&1 || return 0
+    cd -P . || return 0
+    caller=$PWD
+    shift
+    usable=0
+    (cd "$root" && exec bb "$client" --usable "$socket" "$root" "$@") </dev/null >/dev/null 2>&1 || usable=$?
+    case $usable in
+        0) ;;
+        3) exec </dev/null ;; # the command answers these arguments without reading it
+        *) return 0 ;;
+    esac
+    status=0
+    (cd "$root" && exec bb "$client" --state-tracking "$socket" "$caller" "$@") || status=$?
+    # 75: the client sent nothing and left stdin unread.
+    [ "$status" -eq 75 ] || exit "$status"
+}
+
+case "${IMPL_DAG_LAUNCHER:-auto}" in
+    auto)
+        [ "${1:-}" != state-tracking ] || run_repl "$@"
+        identity_status=
+        if [ -n "$have_capabilities" ] && [ -n "$native" ] && [ -x "$native" ] &&
+           capabilities_native_eligible "$capabilities" "${1:-}" "${2:-}"; then
+            if capabilities_verify_identity "$identity" "$platform" "$capabilities" "$jar" "$native"; then
+                exec "$native" "$@"
+            else
+                identity_status=$?
+            fi
+        fi
+        if [ "${identity_status:-}" = 3 ]; then
+            printf '%s\n' 'impl-dag: cannot verify native artifact identity: no sha256sum or shasum on PATH; failing closed to the JAR.' >&2
+        elif [ -n "${identity_status:-}" ] && [ -n "${capabilities_identity_reason:-}" ]; then
+            printf '%s\n' "impl-dag: native artifact not selected: $capabilities_identity_reason; falling back to the JAR." >&2
+        fi
+        run_jar "$@"
+        ;;
+    jar) run_jar "$@" ;;
+    native)
+        if [ -z "$have_capabilities" ]; then
+            printf '%s\n' 'impl-dag: Native launch capability module is missing; cannot launch native.' >&2
+            exit 1
+        fi
+        if [ -z "$native" ] || [ ! -x "$native" ]; then
+            printf '%s\n' "No native executable is installed for $platform." >&2
+            exit 1
+        fi
+        if ! capabilities_native_eligible "$capabilities" "${1:-}" "${2:-}"; then
+            printf '%s\n' "impl-dag: '$*' has no demonstrated native coverage (no matching trace record); refusing native launch." >&2
+            exit 1
+        fi
+        if capabilities_verify_identity "$identity" "$platform" "$capabilities" "$jar" "$native"; then
+            exec "$native" "$@"
+        else
+            status=$?
+        fi
+        if [ "$status" -eq 3 ]; then
+            printf '%s\n' 'impl-dag: cannot verify native artifact identity: no sha256sum or shasum on PATH.' >&2
+        else
+            printf '%s\n' "impl-dag: native artifact identity mismatch${capabilities_identity_reason:+: $capabilities_identity_reason}." >&2
+        fi
+        exit 1
+        ;;
+    source) ;;
+    *)
+        printf '%s\n' 'IMPL_DAG_LAUNCHER must be auto, native, jar, or source.' >&2
+        exit 2
+        ;;
+esac
+
+if [ ! -f "$root/deps.edn" ] || [ "$(pwd -P)" != "$root" ]; then
+    printf '%s\n' 'Source launching requires the checkout as the working directory.' >&2
+    exit 1
+fi
+exec clojure -M -m impl-dag.cli "$@"

@@ -1,0 +1,29 @@
+{
+  "schema_version": "model_price_snapshot/v1",
+  "authority": "router-config",
+  "generated_at": 1700000000,
+  "expires_at": 1700000300,
+  "models": [
+    {
+      "id": "a",
+      "provider": "deepinfra",
+      "upstream_model": "test",
+      "status": "priced",
+      "unit": "USD_PER_MILLION_TOKENS",
+      "input_per_million": 0,
+      "output_per_million": 0.5,
+      "cached_input_per_million": null
+    },
+    {
+      "id": "b",
+      "provider": "deepinfra",
+      "upstream_model": "other",
+      "status": "unknown",
+      "unit": "",
+      "input_per_million": null,
+      "output_per_million": null,
+      "cached_input_per_million": null
+    }
+  ],
+  "fingerprint": "438ba7819e176e19bc6257a162a7dc8cdb66b228149a0f0544842ee7e0932462"
+}

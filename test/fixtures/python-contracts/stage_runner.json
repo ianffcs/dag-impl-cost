@@ -1,0 +1,60 @@
+{
+  "description": "stage_runner.py subprocess JSON extraction and Qwen argv contracts (recorded transcripts)",
+  "token_usage_flat": {
+    "input_tokens": 3,
+    "output_tokens": 4
+  },
+  "token_usage_prompt_completion": {
+    "prompt_tokens": 7,
+    "completion_tokens": 9
+  },
+  "token_usage_nested": {
+    "input_tokens": 7,
+    "output_tokens": 9
+  },
+  "token_usage_none": {},
+  "last_json_list": {
+    "result": "R",
+    "session_id": "S1"
+  },
+  "last_json_object": {
+    "result": "R",
+    "session_id": "S2"
+  },
+  "last_json_invalid": {
+    "expected_error_type": "StageError",
+    "message_prefix": "invalid Qwen JSON in <TMP>/exec.json"
+  },
+  "qwen_command": [
+    "qwen",
+    "-p",
+    "PROMPT",
+    "--model",
+    "m1",
+    "--yolo",
+    "--max-wall-time",
+    "10m",
+    "--max-tool-calls",
+    "100",
+    "--output-format",
+    "json"
+  ],
+  "qwen_command_resume": [
+    "qwen",
+    "--resume",
+    "SESS",
+    "-p",
+    "PROMPT",
+    "--model",
+    "m1",
+    "--yolo",
+    "--max-wall-time",
+    "10m",
+    "--max-tool-calls",
+    "100",
+    "--output-format",
+    "json"
+  ],
+  "source_contract": "stage_runner.token_usage/last_json/QwenCli.command",
+  "captured_from": "Python golden oracle (detached 83cf45a + OBS-09 patch), 2026-11-14"
+}

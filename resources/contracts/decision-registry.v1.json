@@ -1,0 +1,26 @@
+{
+  "schema": "decision_registry/v1",
+  "entries": {
+    "work_grouping": {"owner":"toko-dashboard","authority":"act","validator":"toko-decision-valid-p, cap, prerequisites and disjoint scopes","unavailable":"serial","audit_join":"ticket_ids","origin":"P3-02"},
+    "node_action": {"owner":"impl-dag","authority":"act","validator":"parse-node-action, bounded ladder","unavailable":"fail-closed","audit_join":"brief_decisions","origin":"existing"},
+    "brief_readiness": {"owner":"impl-dag","authority":"act","validator":"readiness and probability thresholds","unavailable":"fail-closed","audit_join":"brief_decisions","origin":"existing"},
+    "retry_budget": {"owner":"impl-dag","authority":"act","validator":"confident integer 3 to 5","unavailable":"fixed or 3 if omitted","audit_join":"brief_decisions","origin":"existing"},
+    "split_review": {"owner":"impl-dag","authority":"act","validator":"parse-split-review and revision digest","unavailable":"fail-closed","audit_join":"brief_decisions","origin":"existing"},
+    "assessment": {"owner":"impl-dag","authority":"propose","validator":"ensure-assessment!","unavailable":"fail-closed","audit_join":"routing.decisions","origin":"existing"},
+    "confirmation": {"owner":"impl-dag","authority":"act","validator":"choice match and probability threshold","unavailable":"unconfirmed","audit_join":"brief_decisions","origin":"existing"},
+    "brief_rephrase": {"owner":"impl-dag","authority":"propose","validator":"bounded nonempty brief","unavailable":"fail-closed","audit_join":"brief_decisions","origin":"existing"},
+    "child_count": {"owner":"impl-dag","authority":"act","validator":"selection-limits and confidence","unavailable":"fail-closed","audit_join":"splits","origin":"existing"},
+    "child_exec_model": {"owner":"impl-dag","authority":"act","validator":"candidate membership","unavailable":"fail-closed","audit_join":"splits","origin":"existing"},
+    "parent_completion": {"owner":"impl-dag","authority":"act","validator":"implemented, bdd_tests and missing_obligation","unavailable":"fail-closed","audit_join":"splits","origin":"existing"},
+    "candidate": {"owner":"impl-dag","authority":"act","validator":"normalized probabilities and minimum margin","unavailable":"fail-closed","audit_join":"dispatch_readiness","origin":"existing"},
+    "role_election": {"owner":"impl-dag","authority":"act","validator":"eligible roles and independence","unavailable":"fail-closed","audit_join":"election fingerprint","origin":"existing"},
+    "budget_sizing": {"owner":"impl-dag","authority":"act","validator":"normalize-recommendation and ceilings","unavailable":"operator ceilings","audit_join":"brief-id","origin":"existing"},
+    "split_proposal": {"owner":"impl-dag","authority":"propose","validator":"validate-children","unavailable":"fail-closed","audit_join":"splits","origin":"existing"},
+    "split_verdict": {"owner":"impl-dag","authority":"act","validator":"review and revision digest","unavailable":"fail-closed","audit_join":"splits","origin":"existing"},
+    "manager_action": {"owner":"impl-dag","authority":"propose","validator":"authorize-action and cost agreement","unavailable":"cost policy if absent","audit_join":"action_decisions","origin":"existing"},
+    "grilling": {"owner":"impl-dag","authority":"propose","validator":"enforce-judgment","unavailable":"zero confidence on missing response","audit_join":"grilling-verdict","origin":"existing"},
+    "routing": {"owner":"impl-dag","authority":"propose","validator":"validate-routing","unavailable":"fail-closed","audit_join":"routing.decisions","origin":"existing"},
+    "verification": {"owner":"impl-dag","authority":"act","validator":"parse-verdict and independent checks","unavailable":"fail-closed","audit_join":"verdict","origin":"existing"},
+    "planning": {"owner":"impl-dag","authority":"propose","validator":"DAG and scope validation","unavailable":"fail-closed","audit_join":"revision digest","origin":"existing"}
+  }
+}

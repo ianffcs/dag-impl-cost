@@ -1,0 +1,240 @@
+{
+  "description": "Full CLI --help text and argument-error contracts for all 10 impl_dag commands and all 9 adaptive subcommands",
+  "source_contract": "impl_dag.parser/adaptive_cli._parser argparse surface; FeatureRunError exit-2 contract",
+  "captured_from": "Python golden oracle (detached 83cf45a + OBS-09 patch), 2026-11-14",
+  "impl_dag_top_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py [-h]\n                   {catalog,plan,validate,render,run,kimi-cost,deepinfra-candidates,config,judgment-command,adaptive} ...\n\nJudgment-routed Qwen implementation DAG runner\n\npositional arguments:\n  {catalog,plan,validate,render,run,kimi-cost,deepinfra-candidates,config,judgment-command,adaptive}\n    deepinfra-candidates\n                        live small-router models that route to DeepInfra\n    adaptive            reviewed durable DAG execution and inspection commands\n\noptions:\n  -h, --help            show this help message and exit\n",
+    "stderr": "",
+    "commands": [
+      "catalog,plan,validate,render,run,kimi-cost,deepinfra-candidates,config,judgment-command,adaptive",
+      "catalog,plan,validate,render,run,kimi-cost,deepinfra-candidates,config,judgment-command,adaptive"
+    ]
+  },
+  "impl_dag_no_command": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py [-h]\n                   {catalog,plan,validate,render,run,kimi-cost,deepinfra-candidates,config,judgment-command,adaptive} ...\nimpl_dag.py: error: the following arguments are required: command\n",
+    "stderr_has_usage": true,
+    "stderr_last_line": "impl_dag.py: error: the following arguments are required: command"
+  },
+  "impl_dag_catalog_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py catalog [-h] --profile {cost,fast}\n\noptions:\n  -h, --help            show this help message and exit\n  --profile {cost,fast}\n",
+    "stderr": "",
+    "subcommands": [
+      "cost,fast",
+      "cost,fast"
+    ]
+  },
+  "impl_dag_plan_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py plan [-h] --profile {cost,fast} --model MODEL\n                        --strategy {single-node,vertical,risk-first}\n                        --out-dir OUT_DIR (--task TASK |\n                        --task-file TASK_FILE)\n\noptions:\n  -h, --help            show this help message and exit\n  --profile {cost,fast}\n  --model MODEL\n  --strategy {single-node,vertical,risk-first}\n  --out-dir OUT_DIR\n  --task TASK\n  --task-file TASK_FILE\n",
+    "stderr": "",
+    "subcommands": [
+      "cost,fast",
+      "single-node,vertical,risk-first",
+      "cost,fast",
+      "single-node,vertical,risk-first"
+    ]
+  },
+  "impl_dag_validate_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py validate [-h] --profile {cost,fast} --out-dir OUT_DIR\n                            [--routing ROUTING]\n\noptions:\n  -h, --help            show this help message and exit\n  --profile {cost,fast}\n  --out-dir OUT_DIR\n  --routing ROUTING\n",
+    "stderr": "",
+    "subcommands": [
+      "cost,fast",
+      "cost,fast"
+    ]
+  },
+  "impl_dag_render_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py render [-h] --profile {cost,fast} --out-dir OUT_DIR\n                          [--routing ROUTING]\n\noptions:\n  -h, --help            show this help message and exit\n  --profile {cost,fast}\n  --out-dir OUT_DIR\n  --routing ROUTING\n",
+    "stderr": "",
+    "subcommands": [
+      "cost,fast",
+      "cost,fast"
+    ]
+  },
+  "impl_dag_run_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py run [-h] --profile {cost,fast} --out-dir OUT_DIR\n                       --routing ROUTING [--max-parallel MAX_PARALLEL]\n                       [--user-id USER_ID] [--request-id REQUEST_ID]\n\noptions:\n  -h, --help            show this help message and exit\n  --profile {cost,fast}\n  --out-dir OUT_DIR\n  --routing ROUTING\n  --max-parallel MAX_PARALLEL\n  --user-id USER_ID     optional user identity for observability\n  --request-id REQUEST_ID\n                        optional request identity for idempotency\n",
+    "stderr": "",
+    "subcommands": [
+      "cost,fast",
+      "cost,fast"
+    ]
+  },
+  "impl_dag_kimi-cost_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py kimi-cost [-h] --out-dir OUT_DIR --iteration ITERATION\n                             [--model MODEL] --input-tokens INPUT_TOKENS\n                             --output-tokens OUTPUT_TOKENS\n                             [--usage-status {actual,estimated}]\n\noptions:\n  -h, --help            show this help message and exit\n  --out-dir OUT_DIR\n  --iteration ITERATION\n  --model MODEL\n  --input-tokens INPUT_TOKENS\n  --output-tokens OUTPUT_TOKENS\n  --usage-status {actual,estimated}\n",
+    "stderr": "",
+    "subcommands": [
+      "actual,estimated",
+      "actual,estimated"
+    ]
+  },
+  "impl_dag_deepinfra-candidates_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py deepinfra-candidates [-h]\n\noptions:\n  -h, --help  show this help message and exit\n",
+    "stderr": ""
+  },
+  "impl_dag_config_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py config [-h] [--json]\n\noptions:\n  -h, --help  show this help message and exit\n  --json\n",
+    "stderr": ""
+  },
+  "impl_dag_judgment-command_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py judgment-command [-h] [--json]\n\noptions:\n  -h, --help  show this help message and exit\n  --json\n",
+    "stderr": ""
+  },
+  "impl_dag_catalog_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py catalog [-h] --profile {cost,fast}\nimpl_dag.py catalog: error: the following arguments are required: --profile\n",
+    "stderr_has_usage": true
+  },
+  "impl_dag_plan_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py plan [-h] --profile {cost,fast} --model MODEL\n                        --strategy {single-node,vertical,risk-first}\n                        --out-dir OUT_DIR (--task TASK |\n                        --task-file TASK_FILE)\nimpl_dag.py plan: error: the following arguments are required: --profile, --model, --strategy, --out-dir\n",
+    "stderr_has_usage": true
+  },
+  "impl_dag_validate_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py validate [-h] --profile {cost,fast} --out-dir OUT_DIR\n                            [--routing ROUTING]\nimpl_dag.py validate: error: the following arguments are required: --profile, --out-dir\n",
+    "stderr_has_usage": true
+  },
+  "impl_dag_render_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py render [-h] --profile {cost,fast} --out-dir OUT_DIR\n                          [--routing ROUTING]\nimpl_dag.py render: error: the following arguments are required: --profile, --out-dir\n",
+    "stderr_has_usage": true
+  },
+  "impl_dag_run_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py run [-h] --profile {cost,fast} --out-dir OUT_DIR\n                       --routing ROUTING [--max-parallel MAX_PARALLEL]\n                       [--user-id USER_ID] [--request-id REQUEST_ID]\nimpl_dag.py run: error: the following arguments are required: --profile, --out-dir, --routing\n",
+    "stderr_has_usage": true
+  },
+  "impl_dag_kimi-cost_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py kimi-cost [-h] --out-dir OUT_DIR --iteration ITERATION\n                             [--model MODEL] --input-tokens INPUT_TOKENS\n                             --output-tokens OUTPUT_TOKENS\n                             [--usage-status {actual,estimated}]\nimpl_dag.py kimi-cost: error: the following arguments are required: --out-dir, --iteration, --input-tokens, --output-tokens\n",
+    "stderr_has_usage": true
+  },
+  "adaptive_top_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py adaptive [-h]\n                            {digest,activate,split,status,gc,run,speculate,promote,reject} ...\n\npositional arguments:\n  {digest,activate,split,status,gc,run,speculate,promote,reject}\n\noptions:\n  -h, --help            show this help message and exit\n",
+    "stderr": "",
+    "subcommands": [
+      "digest,activate,split,status,gc,run,speculate,promote,reject",
+      "digest,activate,split,status,gc,run,speculate,promote,reject"
+    ]
+  },
+  "adaptive_no_action": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py adaptive [-h]\n                            {digest,activate,split,status,gc,run,speculate,promote,reject} ...\nimpl_dag.py adaptive: error: the following arguments are required: action\n",
+    "stderr_has_usage": true
+  },
+  "adaptive_digest_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py adaptive digest [-h] --dag DAG --routing ROUTING\n\noptions:\n  -h, --help         show this help message and exit\n  --dag DAG\n  --routing ROUTING\n",
+    "stderr": ""
+  },
+  "adaptive_activate_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py adaptive activate [-h] --out-dir OUT_DIR --dag DAG\n                                     --routing ROUTING --review REVIEW\n                                     [--parent PARENT]\n\noptions:\n  -h, --help         show this help message and exit\n  --out-dir OUT_DIR\n  --dag DAG\n  --routing ROUTING\n  --review REVIEW\n  --parent PARENT\n",
+    "stderr": ""
+  },
+  "adaptive_split_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py adaptive split [-h] --dag DAG --node NODE\n                                  --children CHILDREN --output OUTPUT\n                                  [--max-depth MAX_DEPTH]\n\noptions:\n  -h, --help            show this help message and exit\n  --dag DAG\n  --node NODE\n  --children CHILDREN\n  --output OUTPUT\n  --max-depth MAX_DEPTH\n",
+    "stderr": ""
+  },
+  "adaptive_run_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py adaptive run [-h] --out-dir OUT_DIR\n                                [--executor-script EXECUTOR_SCRIPT |\n                                --executor-argv EXECUTOR_ARGV]\n                                [--timeout TIMEOUT]\n                                [--verifier-script VERIFIER_SCRIPT |\n                                --verifier-argv VERIFIER_ARGV]\n                                [--verifier-timeout VERIFIER_TIMEOUT]\n                                [--proposal PROPOSAL]\n                                [--max-repairs MAX_REPAIRS]\n                                [--max-attempts MAX_ATTEMPTS]\n                                [--max-total-attempts MAX_TOTAL_ATTEMPTS]\n                                [--workers WORKERS]\n\noptions:\n  -h, --help            show this help message and exit\n  --out-dir OUT_DIR\n  --executor-script EXECUTOR_SCRIPT\n  --executor-argv EXECUTOR_ARGV\n                        JSON array of system executable and arguments\n  --timeout TIMEOUT\n  --verifier-script VERIFIER_SCRIPT\n  --verifier-argv VERIFIER_ARGV\n                        JSON array of verifier system executable and arguments\n  --verifier-timeout VERIFIER_TIMEOUT\n  --proposal PROPOSAL   reviewed revision bundle JSON; consumed after a\n                        failure\n  --max-repairs MAX_REPAIRS\n  --max-attempts MAX_ATTEMPTS\n  --max-total-attempts MAX_TOTAL_ATTEMPTS\n  --workers WORKERS\n",
+    "stderr": ""
+  },
+  "adaptive_status_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py adaptive status [-h] --out-dir OUT_DIR\n\noptions:\n  -h, --help         show this help message and exit\n  --out-dir OUT_DIR\n",
+    "stderr": ""
+  },
+  "adaptive_gc_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py adaptive gc [-h] --out-dir OUT_DIR\n                               [--grace-seconds GRACE_SECONDS] [--apply]\n\noptions:\n  -h, --help            show this help message and exit\n  --out-dir OUT_DIR\n  --grace-seconds GRACE_SECONDS\n  --apply\n",
+    "stderr": ""
+  },
+  "adaptive_speculate_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py adaptive speculate [-h] --out-dir OUT_DIR --node NODE\n                                      --assumptions ASSUMPTIONS\n                                      [--revision REVISION]\n                                      [--executor-script EXECUTOR_SCRIPT |\n                                      --executor-argv EXECUTOR_ARGV]\n                                      [--timeout TIMEOUT]\n\noptions:\n  -h, --help            show this help message and exit\n  --out-dir OUT_DIR\n  --node NODE\n  --assumptions ASSUMPTIONS\n  --revision REVISION\n  --executor-script EXECUTOR_SCRIPT\n  --executor-argv EXECUTOR_ARGV\n                        JSON array of system executable and arguments\n  --timeout TIMEOUT\n",
+    "stderr": ""
+  },
+  "adaptive_promote_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py adaptive promote [-h] --out-dir OUT_DIR --attempt ATTEMPT\n                                    [--executor-script EXECUTOR_SCRIPT |\n                                    --executor-argv EXECUTOR_ARGV]\n                                    [--timeout TIMEOUT]\n\noptions:\n  -h, --help            show this help message and exit\n  --out-dir OUT_DIR\n  --attempt ATTEMPT\n  --executor-script EXECUTOR_SCRIPT\n  --executor-argv EXECUTOR_ARGV\n                        JSON array of system executable and arguments\n  --timeout TIMEOUT\n",
+    "stderr": ""
+  },
+  "adaptive_reject_help": {
+    "exit_code": 0,
+    "stdout": "usage: impl_dag.py adaptive reject [-h] --out-dir OUT_DIR --attempt ATTEMPT\n                                   [--reason REASON]\n                                   [--executor-script EXECUTOR_SCRIPT |\n                                   --executor-argv EXECUTOR_ARGV]\n                                   [--timeout TIMEOUT]\n\noptions:\n  -h, --help            show this help message and exit\n  --out-dir OUT_DIR\n  --attempt ATTEMPT\n  --reason REASON\n  --executor-script EXECUTOR_SCRIPT\n  --executor-argv EXECUTOR_ARGV\n                        JSON array of system executable and arguments\n  --timeout TIMEOUT\n",
+    "stderr": ""
+  },
+  "adaptive_digest_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py adaptive digest [-h] --dag DAG --routing ROUTING\nimpl_dag.py adaptive digest: error: the following arguments are required: --dag, --routing\n",
+    "stderr_has_usage": true
+  },
+  "adaptive_activate_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py adaptive activate [-h] --out-dir OUT_DIR --dag DAG\n                                     --routing ROUTING --review REVIEW\n                                     [--parent PARENT]\nimpl_dag.py adaptive activate: error: the following arguments are required: --out-dir, --dag, --routing, --review\n",
+    "stderr_has_usage": true
+  },
+  "adaptive_split_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py adaptive split [-h] --dag DAG --node NODE\n                                  --children CHILDREN --output OUTPUT\n                                  [--max-depth MAX_DEPTH]\nimpl_dag.py adaptive split: error: the following arguments are required: --dag, --node, --children, --output\n",
+    "stderr_has_usage": true
+  },
+  "adaptive_run_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py adaptive run [-h] --out-dir OUT_DIR\n                                [--executor-script EXECUTOR_SCRIPT |\n                                --executor-argv EXECUTOR_ARGV]\n                                [--timeout TIMEOUT]\n                                [--verifier-script VERIFIER_SCRIPT |\n                                --verifier-argv VERIFIER_ARGV]\n                                [--verifier-timeout VERIFIER_TIMEOUT]\n                                [--proposal PROPOSAL]\n                                [--max-repairs MAX_REPAIRS]\n                                [--max-attempts MAX_ATTEMPTS]\n                                [--max-total-attempts MAX_TOTAL_ATTEMPTS]\n                                [--workers WORKERS]\nimpl_dag.py adaptive run: error: the following arguments are required: --out-dir\n",
+    "stderr_has_usage": true
+  },
+  "adaptive_status_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py adaptive status [-h] --out-dir OUT_DIR\nimpl_dag.py adaptive status: error: the following arguments are required: --out-dir\n",
+    "stderr_has_usage": true
+  },
+  "adaptive_gc_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py adaptive gc [-h] --out-dir OUT_DIR\n                               [--grace-seconds GRACE_SECONDS] [--apply]\nimpl_dag.py adaptive gc: error: the following arguments are required: --out-dir\n",
+    "stderr_has_usage": true
+  },
+  "adaptive_speculate_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py adaptive speculate [-h] --out-dir OUT_DIR --node NODE\n                                      --assumptions ASSUMPTIONS\n                                      [--revision REVISION]\n                                      [--executor-script EXECUTOR_SCRIPT |\n                                      --executor-argv EXECUTOR_ARGV]\n                                      [--timeout TIMEOUT]\nimpl_dag.py adaptive speculate: error: the following arguments are required: --out-dir, --node, --assumptions\n",
+    "stderr_has_usage": true
+  },
+  "adaptive_promote_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py adaptive promote [-h] --out-dir OUT_DIR --attempt ATTEMPT\n                                    [--executor-script EXECUTOR_SCRIPT |\n                                    --executor-argv EXECUTOR_ARGV]\n                                    [--timeout TIMEOUT]\nimpl_dag.py adaptive promote: error: the following arguments are required: --out-dir, --attempt\n",
+    "stderr_has_usage": true
+  },
+  "adaptive_reject_missing_arg": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py adaptive reject [-h] --out-dir OUT_DIR --attempt ATTEMPT\n                                   [--reason REASON]\n                                   [--executor-script EXECUTOR_SCRIPT |\n                                   --executor-argv EXECUTOR_ARGV]\n                                   [--timeout TIMEOUT]\nimpl_dag.py adaptive reject: error: the following arguments are required: --out-dir, --attempt\n",
+    "stderr_has_usage": true
+  },
+  "adaptive_digest_error": {
+    "exit_code": 2,
+    "stderr": "ERROR: cannot read JSON <TMP>/missing.json: [Errno 2] No such file or directory: '<TMP>/missing.json'\n",
+    "stderr_prefix": "ERROR"
+  },
+  "adaptive_run_no_revision_error": {
+    "exit_code": 2,
+    "stderr": "ERROR: adaptive run requires an active reviewed revision\n",
+    "stderr_prefix": "ERROR"
+  },
+  "adaptive_run_worker_mutex": {
+    "exit_code": 2,
+    "stderr": "usage: impl_dag.py adaptive run [-h] --out-dir OUT_DIR\n                                [--executor-script EXECUTOR_SCRIPT |\n                                --executor-argv EXECUTOR_ARGV]\n                                [--timeout TIMEOUT]\n                                [--verifier-script VERIFIER_SCRIPT |\n                                --verifier-argv VERIFIER_ARGV]\n                                [--verifier-timeout VERIFIER_TIMEOUT]\n                                [--proposal PROPOSAL]\n                                [--max-repairs MAX_REPAIRS]\n                                [--max-attempts MAX_ATTEMPTS]\n                                [--max-total-attempts MAX_TOTAL_ATTEMPTS]\n                                [--workers WORKERS]\nimpl_dag.py adaptive run: error: argument --executor-argv: not allowed with argument --executor-script\n",
+    "stderr_has_usage": true
+  }
+}

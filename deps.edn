@@ -1,0 +1,86 @@
+{:paths ["src" "resources"]
+ :deps {org.clojure/clojure        {:mvn/version "1.13.0-alpha12"}
+        de.timokramer/charm.clj   {:mvn/version "0.2.74"}
+        org.clojure/data.json      {:mvn/version "2.5.1"}
+        hiccup/hiccup              {:mvn/version "2.0.0"}
+        org.clojure/tools.cli      {:mvn/version "1.1.230"}
+        metosin/malli              {:mvn/version "0.17.0"}
+        ;; P05/C03: DataScript producer read model (disposable, rebuilt by
+        ;; outbox replay; never the fact log, consumer state, or handoff)
+        datascript/datascript     {:mvn/version "1.8.1"}}
+ :mvn/repos {"confluent" {:url "https://packages.confluent.io/maven/"}
+             "clojars" {:url "https://repo.clojars.org/"}}
+ :aliases {:observability
+           {:extra-deps
+            {org.apache.kafka/kafka-clients {:mvn/version "3.9.0"}
+             org.apache.kafka/kafka-streams {:mvn/version "3.9.0"}
+             io.confluent/kafka-streams-avro-serde {:mvn/version "7.9.0"}
+             org.apache.avro/avro      {:mvn/version "1.12.0"}
+             nrepl/nrepl               {:mvn/version "1.3.0"}
+             com.github.seancorfield/next.jdbc {:mvn/version "1.3.994"}
+             com.zaxxer/HikariCP       {:mvn/version "6.2.1"}
+             org.postgresql/postgresql {:mvn/version "42.7.4"}
+             ragtime/ragtime           {:mvn/version "0.8.1"}
+             org.clojure/java.jdbc     {:mvn/version "0.7.12"}}}
+           :observability-test
+           {:extra-deps {org.apache.kafka/kafka-streams-test-utils {:mvn/version "3.9.0"}}}
+           ;; Run the CLI from source like bin/impl-dag does: native access for
+           ;; jline's FFM terminal (charm TUI) and a no-op SLF4J provider for
+           ;; logging. Usage: clojure -M:cli -m impl-dag.cli ...
+           :cli {:jvm-opts ["--enable-native-access=ALL-UNNAMED"]
+                 :extra-deps {org.slf4j/slf4j-nop {:mvn/version "2.0.13"}}}
+           ;; Static check: clojure -M:lint. Warnings are reported, errors fail.
+           ;; ProcessHandle is a java.lang class that clj-kondo does not know.
+           :lint {:replace-paths []
+                  :replace-deps {clj-kondo/clj-kondo {:mvn/version "2026.12.07"}}
+                  :main-opts ["-m" "clj-kondo.main" "--fail-level" "error"
+                              "--config" "{:linters {:unresolved-symbol {:exclude [ProcessHandle]}}}"
+                              "--lint" "src" "test" "test-integration" "scripts" "build.clj"]}
+           :build {:extra-paths ["."]
+                   :extra-deps {io.github.clojure/tools.build {:mvn/version "0.10.10"}}
+                   :ns-default build}
+           :dev {:extra-paths ["test"]
+                 :extra-deps {io.github.cognitect-labs/test-runner
+                              {:git/url "https://github.com/cognitect-labs/test-runner"
+                               :git/sha "3f288f1f16d167723ad87cc35b1dfee3c1681e10"}}
+                 :exec-args {:dirs ["test/impl_dag"]}
+                 :exec-fn cognitect.test-runner.api/test}
+            :integration {:extra-paths ["test" "test-integration"]
+                          :extra-deps {io.github.cognitect-labs/test-runner
+                                       {:git/url "https://github.com/cognitect-labs/test-runner"
+                                        :git/sha "3f288f1f16d167723ad87cc35b1dfee3c1681e10"}}
+                          :exec-fn cognitect.test-runner.api/test}
+           ;; ── Agent harness ────────────────────────────────────────────────
+           ;; Start the project nREPL with scripts/repl.sh serve, which passes the
+           ;; path of an owner-only socket. Used directly, this alias also stays
+           ;; off TCP and fails unless you made a .nrepl directory (mode 0700).
+           :nrepl     {:extra-deps {nrepl/nrepl {:mvn/version "1.3.0"}}
+                       :main-opts ["-m" "nrepl.cmdline" "--socket" ".nrepl/nrepl.sock"]}
+           :repl-eval {:extra-deps {nrepl/nrepl {:mvn/version "1.3.0"}}
+                       :main-opts ["scripts/repl_eval.clj"]}
+           ;; clojure-mcp 0.6.0, started from .mcp.json / .codex/config.toml.
+           ;; It connects by host and port only, so it needs :port.
+           ;; :mcp-light = upstream :repl profile; :mcp = :cli-assist-full.
+           :mcp       {:extra-deps {com.github.bhauman/clojure-mcp
+                                    {:git/url    "https://github.com/bhauman/clojure-mcp"
+                                     :git/tag    "v0.6.0"
+                                     :git/sha    "2b0213f079ab59e3b204c539ead12b63db54e223"
+                                     :exclusions [org.slf4j/slf4j-nop]}}
+                       :jvm-opts   ["-Dlogback.configurationFile=resources/logback-mcp.xml"
+                                    "-XX:+PerfDisableSharedMem"]
+                       :exec-fn    clojure-mcp.main/start
+                       :exec-args  {:config-profile :cli-assist-full}}
+           :mcp-light {:extra-deps {com.github.bhauman/clojure-mcp
+                                    {:git/url    "https://github.com/bhauman/clojure-mcp"
+                                     :git/tag    "v0.6.0"
+                                     :git/sha    "2b0213f079ab59e3b204c539ead12b63db54e223"
+                                     :exclusions [org.slf4j/slf4j-nop]}}
+                       :jvm-opts   ["-Dlogback.configurationFile=resources/logback-mcp.xml"
+                                    "-XX:+PerfDisableSharedMem"]
+                       :exec-fn    clojure-mcp.main/start
+                       :exec-args  {:config-profile :repl}}
+           ;; Opt in on a single-user machine only: clojure-mcp then starts its
+           ;; own nREPL on loopback TCP. Usage: clojure -X:mcp:mcp-own-nrepl
+           :mcp-own-nrepl {:exec-args {:fallback-nrepl     true
+                                       :fallback-nrepl-cmd ["clojure" "-M:dev:observability" "-m" "nrepl.cmdline"]
+                                       :fallback-nrepl-dir "."}}}}

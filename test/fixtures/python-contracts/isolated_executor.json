@@ -1,0 +1,37 @@
+{
+  "description": "isolated_executor.py env/venv isolation truth table and artifact validation",
+  "is_isolated": {
+    "declared_true": true,
+    "declared_false": false,
+    "bare": false
+  },
+  "venv_resolution": {
+    "non_bin_parent": false,
+    "missing_pyvenv": false,
+    "relative_path": false
+  },
+  "validate_artifacts_ok": {
+    "artifacts": {
+      "result": "output/result.txt"
+    },
+    "metrics": {
+      "output_tokens": 0
+    }
+  },
+  "validate_artifacts_traversal": {
+    "expected_error_type": "SpeculationError",
+    "message_prefix": "artifact path escapes output directory"
+  },
+  "validate_artifacts_missing": {
+    "expected_error_type": "SpeculationError",
+    "message_prefix": "artifact is missing or escapes output directory"
+  },
+  "empty_argv": {
+    "expected_error": "ValueError: argv must be a non-empty list of strings"
+  },
+  "zero_timeout": {
+    "expected_error": "ValueError: timeout_seconds must be positive"
+  },
+  "source_contract": "isolated_executor.is_isolated/_resolve_venv_executable/IsolatedCommandExecutor._validate_artifacts",
+  "captured_from": "Python golden oracle (detached 83cf45a + OBS-09 patch), 2026-11-14"
+}

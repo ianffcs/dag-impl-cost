@@ -1,0 +1,35 @@
+{
+  "description": "settings.py config rows and secret masking, feature_run.py path builders and feature IDs \u2014 golden expected values captured from the Python oracle",
+  "source_contract": "settings.config_rows / is_secret; feature_run.new_feature_id / feature_path / status_path / node_dir",
+  "captured_from": "Python golden oracle-clojure-port (detached 83cf45a + OBS-09 patch), 2026-11-14",
+  "config_rows": {
+    "row_count": 39,
+    "row_keys": [
+      "group",
+      "name",
+      "source",
+      "value"
+    ],
+    "secret_rows_sample": [
+      {
+        "name": "OBS_JDBC_PASSWORD",
+        "value": "****",
+        "source": "default",
+        "group": "observability"
+      }
+    ],
+    "masking_policy": "is_secret(name) rows are masked to '****' in config_rows output regardless of actual value"
+  },
+  "feature_id": {
+    "input_slug": "obs11 test",
+    "expected_format": "feat-YYYYMMDD-<slug-dashes>-<pid-hex>",
+    "captured_value": "feat-20261119-obs11-test-<PID-HEX>",
+    "algorithm": "feat-YYYYMMDD-<slug>-<pid-hex>; slug = first 5 lowercase alnum tokens of task joined by dashes; suffix is the process PID in hex",
+    "normalization": "the pid-hex suffix is environment-dependent \u2014 fixtures pin the FORMAT and the captured value with the date fixed; the suffix field is normalized in comparisons"
+  },
+  "paths": {
+    "feature_path": "feat-20261119-obs11-test-<PID-HEX>/feature.json",
+    "status_path": "feat-20261119-obs11-test-<PID-HEX>/status.json",
+    "node_dir": "feat-20261119-obs11-test-<PID-HEX>/a"
+  }
+}

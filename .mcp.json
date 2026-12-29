@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "clojure-mcp": {
+      "command": "/bin/sh",
+      "args": ["-c", "cd \"$(git rev-parse --show-toplevel)\" && exec sh scripts/repl.sh mcp mcp"]
+    },
+    "clojure-mcp-light": {
+      "command": "/bin/sh",
+      "args": ["-c", "cd \"$(git rev-parse --show-toplevel)\" && exec sh scripts/repl.sh mcp mcp-light"]
+    }
+  }
+}

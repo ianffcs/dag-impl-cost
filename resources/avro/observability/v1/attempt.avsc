@@ -1,0 +1,21 @@
+{
+  "type": "record",
+  "name": "Attempt",
+  "namespace": "observability.v1",
+  "doc": "Attempt lifecycle events: attempt, verification, speculative, promote, reject",
+  "fields": [
+    {"name": "schema_version", "type": "int", "default": 1},
+    {"name": "event_id", "type": "string"},
+    {"name": "fact_key", "type": "string"},
+    {"name": "event_type", "type": "string"},
+    {"name": "run_id", "type": ["null", "string"], "default": null},
+    {"name": "user_id", "type": ["null", "string"], "default": null},
+    {"name": "occurred_at", "type": "string"},
+    {"name": "sequence_number", "type": "long"},
+    {"name": "attempt_type", "type": "string"},
+    {"name": "revision", "type": ["null", "string"], "default": null},
+    {"name": "node_id", "type": ["null", "string"], "default": null},
+    {"name": "status", "type": "string"},
+    {"name": "attributes", "type": ["null", {"type": "map", "values": ["null", "string"]}], "default": null}
+  ]
+}

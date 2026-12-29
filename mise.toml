@@ -1,0 +1,117 @@
+[tools]
+java = "25"
+"clojure" = {version = "1.12", source = "core"}
+node = "26.12.1"
+# Only recapturing test/fixtures/python-contracts needs Python.
+python = "3.14"
+
+[tasks.test-clojure]
+description = "Run the Clojure test suite (impl_dag + observability; judgment_cascade_* tests are orphaned pending a judgment.cascade-adapter implementation)"
+run = "mise run test-cli && mise run test-observability"
+
+[tasks.test-cli]
+run = "clojure -M:dev -m cognitect.test-runner -d test/impl_dag"
+
+[tasks.test-observability]
+run = "clojure -M:dev:observability:observability-test -m cognitect.test-runner -d test/observability"
+
+[tasks.lint]
+description = "Static check with clj-kondo; errors fail, warnings are reported"
+run = "clojure -M:lint"
+
+[tasks.build-observability]
+run = "clojure -X:observability:build observability"
+
+[tasks.test]
+description = "Run the Clojure unit test suite"
+run = "mise run test-clojure"
+
+[tasks.schema]
+description = "Run Avro schema compatibility tests"
+run = "clojure -M:dev:observability:observability-test -m cognitect.test-runner -n observability.schema-compatibility-test"
+
+[tasks.infra-up]
+description = "Start local observability infrastructure (Kafka, Schema Registry, Postgres)"
+run = "docker compose -f compose.yaml up -d --wait"
+
+[tasks.infra-health]
+description = "Check health of local observability infrastructure"
+run = """\
+echo "--- Kafka ---"
+docker compose -f compose.yaml exec -T kafka \
+  bash -c 'echo "" | nc -w 3 localhost 29092 && echo "HEALTHY" || echo "UNHEALTHY"'
+echo "--- Schema Registry ---"
+curl -sf http://localhost:18081/subjects 2>/dev/null && echo " (HEALTHY)" || echo "UNHEALTHY"
+echo "--- Postgres ---"
+docker compose -f compose.yaml exec -T postgres \
+  pg_isready -U dag_impl_cost_obs 2>/dev/null && echo "HEALTHY" || echo "UNHEALTHY"
+"""
+
+[tasks.infra-down]
+description = "Stop local observability infrastructure"
+run = "docker compose -f compose.yaml down"
+
+[tasks.dev]
+description = "Start local infrastructure and run the observability application JVM"
+run = """\
+docker compose -f compose.yaml up -d --wait
+exec clojure -M:dev:observability -m observability.core
+"""
+
+[tasks.repl]
+description = "Run the project nREPL on an owner-only socket"
+run = "exec sh scripts/repl.sh serve"
+
+[tasks.repl-eval]
+description = "Evaluate Clojure in the project nREPL: mise run repl-eval '(+ 1 2)', or code on stdin"
+run = 'exec sh scripts/repl.sh eval "$@"'
+
+[tasks.test-integration]
+description = "Run the integration test suite (requires infra-up)"
+run = "clojure -M:dev:observability:integration -m cognitect.test-runner -d test-integration"
+
+[tasks.integration]
+description = "Run the OBS-08 live end-to-end scenario (requires infra-up); exits nonzero on any failure"
+run = """\
+docker compose -f compose.yaml up -d --wait
+exec clojure -Sdeps '{:paths ["src" "resources" "scripts"]}' -M:dev:observability -m obs08-scenario .ai-factory/impl-dag/obs-08-live-scenario
+"""
+
+[tasks.impl-dag]
+description = "Run the impl-dag CLI (Clojure port): mise run impl-dag -- <command> [args]"
+run = 'exec sh scripts/impl-dag.sh "$@"'
+
+[tasks.build-jar]
+description = "Compile the impl-dag CLI into target/impl-dag.jar"
+run = "clojure -X:build uber"
+
+[tasks.build-native]
+description = "Build target/impl-dag with GraalVM Native Image"
+depends = ["build-jar"]
+run = "mise exec java@graalvm-community-25.0.2 -- sh scripts/build-native.sh"
+
+[tasks.package-skill]
+description = "Build the portable impl-dag skill archive"
+depends = ["build-jar"]
+run = "sh scripts/package-skill.sh"
+
+[tasks.package-skill-native]
+description = "Build a skill archive with a native executable for this host"
+depends = ["build-native"]
+run = "sh scripts/package-skill.sh --native"
+
+[tasks.test-standalone]
+description = "Run standalone execution, offline validation, example, and release packaging tests (no external services)"
+run = "clojure -M:dev -m cognitect.test-runner -n impl-dag.standalone-adaptive-test -n impl-dag.standalone-validation-test -n impl-dag.standalone-example-test -n impl-dag.release-package-test"
+
+[tasks.verify-release]
+description = "Test standalone lanes, build and package the portable archive, and verify the extracted bundle offline (observability suites stay separate)"
+run = "mise run test-standalone && mise run package-skill && sh scripts/verify-release.sh"
+
+[tasks.bet-ledger]
+description = "Run the bet-ledger CLI: mise run bet-ledger -- record|summary [args]"
+run = 'exec sh scripts/impl-dag.sh ledger "$@"'
+
+[tasks.install]
+description = "Register the impl-dag skill for local coding clients; add --apply to write links"
+run = 'exec sh scripts/impl-dag.sh install "$@"'

@@ -1,0 +1,9 @@
+;; Copy byte for byte into swe-dispatcher so both repositories pin the same envelope contract.
+[{:name :valid :text "=== STATIC CONTEXT ===\nstatic\n=== DYNAMIC CONTEXT ===\ndynamic" :valid? true}
+ {:name :blank :text "  \n\t" :valid? false}
+ {:name :static-not-first :text "prefix\n=== STATIC CONTEXT ===\n=== DYNAMIC CONTEXT ===" :valid? false}
+ {:name :static-substring :text "prefix === STATIC CONTEXT ===\n=== DYNAMIC CONTEXT ===" :valid? false}
+ {:name :missing-dynamic :text "=== STATIC CONTEXT ===\nstatic" :valid? false}
+ {:name :dynamic-substring :text "=== STATIC CONTEXT ===\n=== DYNAMIC CONTEXT === trailing" :valid? false}
+ {:name :dynamic-before-static :text "=== DYNAMIC CONTEXT ===\n=== STATIC CONTEXT ===" :valid? false}
+ {:name :trailing-marker-whitespace :text "=== STATIC CONTEXT === \t\n=== DYNAMIC CONTEXT ===\t" :valid? true}]

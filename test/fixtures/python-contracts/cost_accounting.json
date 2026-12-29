@@ -1,0 +1,64 @@
+{
+  "description": "cost_accounting.py pricing and priced_metric \u2014 golden expected values captured from the Python oracle",
+  "source_contract": "cost_accounting.pricing_table / priced_metric(metric, prices)",
+  "captured_from": "Python golden oracle (detached 83cf45a + OBS-09 patch), 2026-11-14",
+  "pricing_sample": {
+    "deepseek-v4-1-flash": {
+      "input_per_million": 0.14,
+      "output_per_million": 0.42,
+      "provider": "deepinfra"
+    },
+    "deepseek-v4-flash-0731": {
+      "input_per_million": 0.06,
+      "output_per_million": 0.18,
+      "provider": "deepinfra"
+    }
+  },
+  "priced_metric_cases": [
+    {
+      "input": {
+        "model": "deepseek-v4-1-flash",
+        "input_tokens": 1000,
+        "output_tokens": 500,
+        "cached_tokens": 0
+      },
+      "expected": {
+        "model": "deepseek-v4-1-flash",
+        "input_tokens": 1000,
+        "output_tokens": 500,
+        "cached_tokens": 0,
+        "cost_usd": 0.00035
+      }
+    },
+    {
+      "input": {
+        "model": "unknown-model",
+        "input_tokens": 10,
+        "output_tokens": 10,
+        "cached_tokens": 0
+      },
+      "expected": {
+        "model": "unknown-model",
+        "input_tokens": 10,
+        "output_tokens": 10,
+        "cached_tokens": 0,
+        "cost_usd": null
+      }
+    },
+    {
+      "input": {
+        "model": "deepseek-v4-1-flash",
+        "input_tokens": null,
+        "output_tokens": null,
+        "cached_tokens": null
+      },
+      "expected": {
+        "model": "deepseek-v4-1-flash",
+        "input_tokens": null,
+        "output_tokens": null,
+        "cached_tokens": null,
+        "cost_usd": null
+      }
+    }
+  ]
+}

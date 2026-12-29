@@ -1,0 +1,326 @@
+{
+  "model_score_table": [
+    {
+      "model_id": "cheap",
+      "profile": "cost",
+      "expected": -210,
+      "actual": -210
+    },
+    {
+      "model_id": "CHEAP-Flash",
+      "profile": "cost",
+      "expected": -145,
+      "actual": -145
+    },
+    {
+      "model_id": "flash-x",
+      "profile": "cost",
+      "expected": -55,
+      "actual": -55
+    },
+    {
+      "model_id": "mini-20b",
+      "profile": "cost",
+      "expected": -85,
+      "actual": -85
+    },
+    {
+      "model_id": "qwen-coder",
+      "profile": "cost",
+      "expected": -20,
+      "actual": -20
+    },
+    {
+      "model_id": "pro-big",
+      "profile": "cost",
+      "expected": 55,
+      "actual": 55
+    },
+    {
+      "model_id": "big-large",
+      "profile": "cost",
+      "expected": 80,
+      "actual": 80
+    },
+    {
+      "model_id": "max",
+      "profile": "cost",
+      "expected": 90,
+      "actual": 90
+    },
+    {
+      "model_id": "ultra",
+      "profile": "cost",
+      "expected": 100,
+      "actual": 100
+    },
+    {
+      "model_id": "code",
+      "profile": "cost",
+      "expected": -25,
+      "actual": -25
+    },
+    {
+      "model_id": "zeta",
+      "profile": "cost",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "model_id": "fast",
+      "profile": "fast",
+      "expected": -215,
+      "actual": -215
+    },
+    {
+      "model_id": "flash-x",
+      "profile": "fast",
+      "expected": -65,
+      "actual": -65
+    },
+    {
+      "model_id": "lightning",
+      "profile": "fast",
+      "expected": -70,
+      "actual": -70
+    },
+    {
+      "model_id": "qwen-coder",
+      "profile": "fast",
+      "expected": -20,
+      "actual": -20
+    },
+    {
+      "model_id": "pro-big",
+      "profile": "fast",
+      "expected": 25,
+      "actual": 25
+    },
+    {
+      "model_id": "large",
+      "profile": "fast",
+      "expected": 70,
+      "actual": 70
+    },
+    {
+      "model_id": "max",
+      "profile": "fast",
+      "expected": 80,
+      "actual": 80
+    },
+    {
+      "model_id": "ultra",
+      "profile": "fast",
+      "expected": 90,
+      "actual": 90
+    },
+    {
+      "model_id": "code",
+      "profile": "fast",
+      "expected": -25,
+      "actual": -25
+    },
+    {
+      "model_id": "cheap",
+      "profile": "fast",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "model_id": "mini-20b",
+      "profile": "fast",
+      "expected": 0,
+      "actual": 0
+    }
+  ],
+  "shortlist_orders_by_score_then_name": {
+    "cost": [
+      "cheap",
+      "flash-x",
+      "code",
+      "reasoning",
+      "zeta",
+      "pro-big"
+    ],
+    "fast": [
+      "flash-x",
+      "code",
+      "cheap",
+      "reasoning",
+      "zeta",
+      "pro-big"
+    ]
+  },
+  "shortlist_default_size_appends_fallbacks": [
+    "m00",
+    "m01",
+    "m02",
+    "m03",
+    "m04",
+    "m05",
+    "m06",
+    "m07",
+    "m08",
+    "m09",
+    "m10",
+    "m11",
+    "reasoning"
+  ],
+  "shortlist_size_from_setting": [
+    "cheap",
+    "flash-x",
+    "reasoning",
+    "code"
+  ],
+  "shortlist_does_not_duplicate_fallbacks": [
+    "cheap",
+    "flash-x",
+    "code",
+    "reasoning"
+  ],
+  "selectable_without_filter_is_everything_fetched": [
+    "cheap",
+    "code",
+    "flash-x",
+    "pro-big",
+    "reasoning",
+    "zeta"
+  ],
+  "selectable_filter_keeps_allowed_order_and_drops_unknown": [
+    "zeta",
+    "cheap",
+    "flash-x"
+  ],
+  "candidates_filtered_sliced_to_shortlist_without_fallbacks": [
+    "zeta",
+    "cheap"
+  ],
+  "candidates_unfiltered_use_shortlist": [
+    "cheap",
+    "flash-x",
+    "code",
+    "reasoning",
+    "zeta",
+    "pro-big"
+  ],
+  "preferred_only_lists_set_tiers_and_is_not_trimmed": {
+    "exec": [
+      "flash-x",
+      "cheap"
+    ],
+    "verify": [
+      "zeta"
+    ]
+  },
+  "preferred_empty_when_nothing_set": {},
+  "require_passes_for_available_and_ignores_models_filter": {
+    "raised": null
+  },
+  "require_names_sorted_missing_models": {
+    "message": "model ids absent from small-router: aa, zz"
+  },
+  "router_fetch_returns_sorted_unique_ids": {
+    "ids": [
+      "a",
+      "b"
+    ],
+    "calls": [
+      {
+        "url": "http://router.test/v1/models",
+        "timeout": 5,
+        "arg_type": "str",
+        "is_request_object": false
+      }
+    ]
+  },
+  "router_fetch_wraps_failures": {
+    "message": "cannot read small-router catalog at http://router.test: down"
+  },
+  "require_models_seam": {
+    "available_raised": null,
+    "missing_message": "model ids absent from small-router: b"
+  },
+  "catalog_bytes_default_cost": {
+    "exit_code": 0,
+    "stdout": "{\n  \"profile\": \"cost\",\n  \"candidates\": [\n    \"cheap\",\n    \"flash-x\",\n    \"code\",\n    \"reasoning\",\n    \"zeta\",\n    \"pro-big\"\n  ],\n  \"catalog_size\": 6,\n  \"history_size\": 0,\n  \"model_stats\": {}\n}\n",
+    "stderr": ""
+  },
+  "catalog_bytes_fast_with_filter_and_preferred": {
+    "exit_code": 0,
+    "stdout": "{\n  \"profile\": \"fast\",\n  \"candidates\": [\n    \"zeta\",\n    \"cheap\"\n  ],\n  \"catalog_size\": 3,\n  \"history_size\": 0,\n  \"model_stats\": {},\n  \"preferred\": {\n    \"plan\": [\n      \"pro-big\"\n    ],\n    \"verify\": [\n      \"zeta\",\n      \"cheap\"\n    ]\n  }\n}\n",
+    "stderr": ""
+  },
+  "ledger_summary_rollup": {
+    "feature_count": 1,
+    "models": {
+      "cheap": {
+        "bets": 2,
+        "good": 1,
+        "wrong": 1,
+        "weight": 3,
+        "good_weight": 2,
+        "good_rate": 0.6667,
+        "median_duration_seconds": 20.0,
+        "median_cost_usd": 0.02,
+        "cost_sample_count": 2
+      },
+      "pro-big": {
+        "bets": 1,
+        "good": 1,
+        "wrong": 0,
+        "weight": 1,
+        "good_weight": 1,
+        "good_rate": 1.0,
+        "median_duration_seconds": null,
+        "median_cost_usd": null,
+        "cost_sample_count": 0
+      }
+    }
+  },
+  "catalog_cli_with_history": {
+    "exit_code": 0,
+    "stdout": "{\n  \"profile\": \"cost\",\n  \"candidates\": [\n    \"cheap\",\n    \"flash-x\",\n    \"code\",\n    \"reasoning\",\n    \"zeta\",\n    \"pro-big\"\n  ],\n  \"catalog_size\": 6,\n  \"history_size\": 1,\n  \"model_stats\": {\n    \"cheap\": {\n      \"bets\": 2,\n      \"good\": 1,\n      \"wrong\": 1,\n      \"weight\": 3,\n      \"good_weight\": 2,\n      \"good_rate\": 0.6667,\n      \"median_duration_seconds\": 20.0,\n      \"median_cost_usd\": 0.02,\n      \"cost_sample_count\": 2\n    },\n    \"pro-big\": {\n      \"bets\": 1,\n      \"good\": 1,\n      \"wrong\": 0,\n      \"weight\": 1,\n      \"good_weight\": 1,\n      \"good_rate\": 1.0,\n      \"median_duration_seconds\": null,\n      \"median_cost_usd\": null,\n      \"cost_sample_count\": 0\n    }\n  }\n}\n",
+    "stderr": ""
+  },
+  "candidates_are_live_deepinfra_ids_sorted": {
+    "exit_code": 0,
+    "stdout": "{\n  \"candidates\": [\n    \"gemma-4-31b-it\",\n    \"glm-5-3\",\n    \"kimi-k3-deepinfra\"\n  ]\n}\n",
+    "stderr": ""
+  },
+  "fewer_than_two_candidates_is_an_error": {
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "ERROR: Need at least two distinct DeepInfra models for execution and independent verification\n"
+  },
+  "deepinfra_models_helper": [
+    "gemma-4-31b-it",
+    "glm-5-3",
+    "kimi-k3-deepinfra"
+  ],
+  "repo_pricing_marks_router_deepinfra_models": {
+    "table_size": 20,
+    "deepinfra_models": [
+      "deepseek-v4-1-flash",
+      "deepseek-v4-flash-0731",
+      "deepseek-v4-flash-deepinfra",
+      "deepseek-v4-pro-0813",
+      "deepseek-v4-pro-deepinfra",
+      "gemma-4-26b-a4b-it",
+      "gemma-4-31b-it",
+      "glm-5-1",
+      "glm-5-2",
+      "glm-5-3",
+      "glm-5-3-flash",
+      "kimi-k2-6",
+      "kimi-k2-7-code",
+      "kimi-k3-deepinfra",
+      "mimo-v2-5-pro",
+      "nvidia-nemotron-3-super-120b-a12b",
+      "nvidia-nemotron-3-ultra-550b-a55b",
+      "qwen3-5-397b-a17b",
+      "qwen3-6-35b-a3b",
+      "qwen3-8-2-4t-a95b"
+    ],
+    "required_subset_present": true
+  }
+}

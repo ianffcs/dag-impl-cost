@@ -1,0 +1,7 @@
+{
+  "decision": "accept",
+  "approved": true,
+  "reviewer": "standalone-example",
+  "digest": "cb11d2c33b4984c82544170f3d02dd69c58b648c74b7bbaa8c84697b024ce1de",
+  "notes": "Reviewed offline example inputs. Model fields are local worker/identity labels and no model service is called."
+}

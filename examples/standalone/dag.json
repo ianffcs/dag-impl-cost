@@ -1,0 +1,17 @@
+{
+  "task": "Produce and independently verify a tiny greeting and summary without any model service.",
+  "nodes": [
+    {
+      "id": "draft",
+      "brief": "Write a short greeting text and a JSON record of its inputs.",
+      "deps": [],
+      "writes": []
+    },
+    {
+      "id": "report",
+      "brief": "Combine the draft greeting into a summary text and a JSON record of its inputs.",
+      "deps": ["draft"],
+      "writes": []
+    }
+  ]
+}

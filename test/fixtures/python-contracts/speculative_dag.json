@@ -1,0 +1,29 @@
+{
+  "description": "speculative_dag.py promote/reject resolution contracts",
+  "reject": {
+    "promoted": false,
+    "attempt_id": "<ATTEMPT-UUID>",
+    "reason": "not needed"
+  },
+  "reject_record": {
+    "speculative": false,
+    "rejection_reason": "not needed"
+  },
+  "promote_mismatched_model": {
+    "promoted": false,
+    "attempt_id": "<ATTEMPT-UUID>",
+    "reason": "candidate no longer matches its reviewed node and model"
+  },
+  "promote_ok": {
+    "promoted": true,
+    "attempt_id": "<ATTEMPT-UUID>"
+  },
+  "promote_ok_accepted": [
+    "producer"
+  ],
+  "promote_twice": {
+    "expected_error": "SpeculationError: attempt is not an unresolved speculative candidate"
+  },
+  "source_contract": "speculative_dag.SpeculationResolver.promote/reject",
+  "captured_from": "Python golden oracle (detached 83cf45a + OBS-09 patch), 2026-11-14"
+}

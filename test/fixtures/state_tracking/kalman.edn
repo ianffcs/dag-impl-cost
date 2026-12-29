@@ -1,0 +1,43 @@
+;; Recorded with Python 3.14.10 from `python3 scripts/state_tracking.py < input.json`,
+;; scripts/state_tracking.py at commit 0c8595c. Pairs of input and what it printed:
+;; the result (exit 0) or the text under "error" (exit 1).
+{:answered
+ [[{:observations [{:value 0.5} {:value 0.9} {:value 1.2}]}
+   {:results [{:mean 0.3344370860927152 :variance 0.3344370860927153 :residual 0.5 :log_likelihood -1.2077748155717316} {:mean 0.5651243039761588 :variance 0.20394478864402793 :residual 0.5655629139072849 :log_likelihood -1.0237892856849096} {:mean 0.7553747949966552 :variance 0.14983286666351772 :residual 0.6348756960238412 :log_likelihood -1.032745446470155}] :state {:mean 0.7553747949966552 :variance 0.14983286666351772}}]
+  [{:mean 0.5 :variance 2.0 :F 1.1 :H 2.0 :Q 0.2 :R 1.5 :observations [{:value 4.5 :confidence 0.8 :timestamp "t=1"} {:value -3.25} {:value 1000000.0}]}
+   {:results [{:mean 2.037145242070117 :variance 0.3280467445742904 :residual 3.4 :log_likelihood -2.6430286141893924} {:mean -0.13344440818289538 :variance 0.23031463096240062 :residual -7.731719532554258 :log_likelihood -9.28604634427007} {:mean 280362.7816760011 :variance 0.21027213461742839 :residual 1000000.2935776981 :log_likelihood -146424855204.59155}] :state {:mean 280362.7816760011 :variance 0.21027213461742839}}]
+  [{:mean 10 :variance 2 :F 1 :H 1 :Q 0 :R 0.5 :observations [{:value 5}]}
+   {:results [{:mean 6.0 :variance 0.3999999999999999 :residual -5 :log_likelihood -6.37708389914175}] :state {:mean 6.0 :variance 0.3999999999999999}}]
+  [{:mean 5.0 :Q 0.0 :R 1e-10 :observations [{:value 3.0}]}
+   {:results [{:mean 3.0000000002 :variance 1.000000082740371e-10 :residual -2.0 :log_likelihood -2.9189385330546727}] :state {:mean 3.0000000002 :variance 1.000000082740371e-10}}]
+  [{:mean 5.0 :Q 0.0 :R 10000000000.0 :observations [{:value 100.0}]}
+   {:results [{:mean 5.0000000095 :variance 0.9999999999 :residual 95.0 :log_likelihood -12.431864449474899}] :state {:mean 5.0000000095 :variance 0.9999999999}}]]
+ :refused
+ [[{}
+   "Missing required field: observations"]
+  [{:observations []}
+   "observations must be a non-empty list"]
+  [{:observations "x"}
+   "observations must be a non-empty list"]
+  [{:observations [{:value 1.0} {}]}
+   "observations[1] missing 'value'"]
+  [{:observations [{:value "a"}]}
+   "observations[0] value must be a number"]
+  [{:observations [{:value ##Inf}]}
+   "observations[0] value must be finite"]
+  [{:variance -1.0 :observations [{:value 1.0}]}
+   "variance must be positive"]
+  [{:variance 0.0 :observations [{:value 1.0}]}
+   "variance must be positive"]
+  [{:Q -0.1 :observations [{:value 1.0}]}
+   "Q must be non-negative"]
+  [{:R 0.0 :observations [{:value 1.0}]}
+   "R must be positive"]
+  [{:R -1.0 :observations [{:value 1.0}]}
+   "R must be positive"]
+  [{:mean ##Inf :observations [{:value 1.0}]}
+   "mean must be finite"]
+  [{:variance ##Inf :observations [{:value 1.0}]}
+   "variance must be finite"]
+  [{:H nil :observations [{:value 1.0}]}
+   "H must be a number"]]}

@@ -1,0 +1,80 @@
+name: dag-impl-cost-obs
+
+services:
+  kafka:
+    image: confluentinc/cp-kafka:7.9.0@sha256:02170e46da5c36b1581cd42ebfbf2a55edae6348c62bc772bc2166841db745b2
+    hostname: kafka
+    container_name: dag-impl-cost-obs-kafka
+    ports:
+      - "127.0.0.1:9094:9094"
+    environment:
+      CLUSTER_ID: "MkU3OEVBNTcwNTJENDM2Qk"
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:29092,CONTROLLER://kafka:9093,EXTERNAL://0.0.0.0:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,EXTERNAL://localhost:9094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      # Single-broker dev cluster: Kafka Streams runs with exactly-once-v2,
+      # which needs a transactional producer.  The transaction state topic
+      # defaults to replication factor 3 / min ISR 2, which is impossible on
+      # one broker — Streams then never leaves REBALANCING and produces no
+      # rollups.  Pin both to 1 so EOS can initialize locally.
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    healthcheck:
+      test: nc -z localhost 29092 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+
+  schema-registry:
+    image: confluentinc/cp-schema-registry:7.9.0@sha256:7b9182366be178292cb9cf12af0dab5bb98f4daffef0cdb91e524379ac04208a
+    hostname: schema-registry
+    container_name: dag-impl-cost-obs-schema-registry
+    ports:
+      - "127.0.0.1:18081:8081"
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment:
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: PLAINTEXT://kafka:29092
+      SCHEMA_REGISTRY_LISTENERS: http://0.0.0.0:8081
+    healthcheck:
+      test: curl -sf http://localhost:8081/subjects > /dev/null 2>&1 || exit 1
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+
+  postgres:
+    image: postgres:17-alpine@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    hostname: postgres
+    container_name: dag-impl-cost-obs-postgres
+    ports:
+      - "127.0.0.1:15432:5432"
+    environment:
+      POSTGRES_DB: dag_impl_cost_obs
+      POSTGRES_USER: dag_impl_cost_obs
+      POSTGRES_PASSWORD: dag_impl_cost_obs_dev
+    healthcheck:
+      test: pg_isready -U dag_impl_cost_obs -d dag_impl_cost_obs
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  kafka-data:
+  postgres-data:

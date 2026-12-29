@@ -1,0 +1,126 @@
+{
+  "totals_sum_time_estimates": {
+    "totals": {
+      "serial_cost_minutes": 12,
+      "serial_fast_minutes": 2,
+      "estimated_cost_usd": 0.75,
+      "cost_pending": 0,
+      "cost_unavailable": 0
+    }
+  },
+  "totals_pending_unavailable": {
+    "totals": {
+      "serial_cost_minutes": 2,
+      "serial_fast_minutes": 2,
+      "estimated_cost_usd": 0.5,
+      "cost_pending": 1,
+      "cost_unavailable": 1
+    }
+  },
+  "totals_empty_dag": {
+    "totals": {
+      "serial_cost_minutes": 0,
+      "serial_fast_minutes": 0,
+      "estimated_cost_usd": 0,
+      "cost_pending": 0,
+      "cost_unavailable": 0
+    },
+    "prior": {
+      "known_usd": 0,
+      "combined_usd": null,
+      "items": []
+    },
+    "node_deviations": {}
+  },
+  "prior_prefers_actual": {
+    "known_usd": 0.6,
+    "combined_usd": 3.6
+  },
+  "prior_combined_none": {
+    "combined_usd": null,
+    "known_usd": 0.2
+  },
+  "prior_legacy_stage_count": {
+    "items": [
+      {
+        "label": "old",
+        "cost_status": "actual",
+        "cost_usd": 0.1,
+        "stage_count": 3,
+        "iteration_count": 3
+      },
+      {
+        "label": "new",
+        "cost_status": "actual",
+        "cost_usd": 0.1,
+        "iteration_count": 2,
+        "stage_count": 9
+      },
+      {
+        "label": "none",
+        "cost_status": "estimated",
+        "cost_usd": null,
+        "iteration_count": null
+      }
+    ]
+  },
+  "prior_missing_costs_file": {
+    "items": [],
+    "known_usd": 0
+  },
+  "deviation_pending_no_measurement": {
+    "status": "pending"
+  },
+  "deviation_pending_running": {
+    "status": "pending"
+  },
+  "deviation_unavailable_no_cost": {
+    "status": "unavailable"
+  },
+  "deviation_unavailable_no_estimate": {
+    "status": "unavailable"
+  },
+  "deviation_unavailable_no_decision": {
+    "status": "unavailable"
+  },
+  "deviation_delta_percent_positive": {
+    "status": "ok",
+    "delta_usd": 0.25,
+    "percent": 50.0
+  },
+  "deviation_delta_percent_negative": {
+    "status": "ok",
+    "delta_usd": -0.25,
+    "percent": -50.0
+  },
+  "deviation_zero_estimate": {
+    "status": "ok",
+    "percent": null
+  },
+  "deviation_measured_by_bet": {
+    "status": "ok",
+    "delta_usd": 0.0
+  },
+  "template_pinned_keys": {
+    "keys": [
+      "dag",
+      "feature",
+      "ledger_entry",
+      "node_deviations",
+      "node_measurements",
+      "planner",
+      "prior",
+      "profile",
+      "review",
+      "routing",
+      "status",
+      "totals"
+    ]
+  },
+  "template_no_arithmetic": {
+    "has_reduce": false,
+    "has_knownPrior": false,
+    "has_stage_count": false,
+    "has_estimatedCost_plus": false
+  }
+}

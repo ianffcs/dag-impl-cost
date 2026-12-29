@@ -1,0 +1,27 @@
+{
+  "type": "record",
+  "name": "Usage",
+  "namespace": "observability.v1",
+  "doc": "Usage and cost metrics events",
+  "fields": [
+    {"name": "schema_version", "type": "int", "default": 1},
+    {"name": "event_id", "type": "string"},
+    {"name": "fact_key", "type": "string"},
+    {"name": "event_type", "type": "string"},
+    {"name": "run_id", "type": ["null", "string"], "default": null},
+    {"name": "user_id", "type": ["null", "string"], "default": null},
+    {"name": "occurred_at", "type": "string"},
+    {"name": "sequence_number", "type": "long"},
+    {"name": "node_id", "type": ["null", "string"], "default": null},
+    {"name": "stage", "type": ["null", "string"], "default": null},
+    {"name": "model", "type": ["null", "string"], "default": null},
+    {"name": "input_tokens", "type": ["null", "long"], "default": null},
+    {"name": "output_tokens", "type": ["null", "long"], "default": null},
+    {"name": "duration_seconds", "type": ["null", "double"], "default": null},
+    {"name": "wall_seconds", "type": ["null", "double"], "default": null},
+    {"name": "estimated_cost_usd", "type": ["null", "double"], "default": null},
+    {"name": "actual_cost_usd", "type": ["null", "double"], "default": null},
+    {"name": "status", "type": ["null", "string"], "default": null},
+    {"name": "pricing", "type": ["null", {"type": "map", "values": ["null", "string"]}], "default": null}
+  ]
+}

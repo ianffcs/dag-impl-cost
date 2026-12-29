@@ -1,0 +1,61 @@
+{
+  "attempt_log": [
+    {
+      "attempt_id": "req_fixture.1",
+      "cached_tokens": 0,
+      "cost_exact": true,
+      "cost_usd": 7e-05,
+      "error_class": "overloaded",
+      "input_tokens": 7,
+      "model": "a",
+      "output_tokens": 0,
+      "priced": true,
+      "provider": "fireworks",
+      "result": "failed",
+      "seq": 1,
+      "upstream_model": "a-upstream",
+      "upstream_status": 503,
+      "usage_source": "upstream"
+    },
+    {
+      "attempt_id": "req_fixture.2",
+      "cached_tokens": 0,
+      "cost_exact": true,
+      "cost_usd": 7e-06,
+      "input_tokens": 3,
+      "model": "b",
+      "output_tokens": 2,
+      "priced": true,
+      "provider": "deepinfra",
+      "result": "served",
+      "seq": 2,
+      "upstream_model": "b-upstream",
+      "usage_source": "upstream"
+    }
+  ],
+  "attempts": 2,
+  "cached_tokens": 0,
+  "cost_exact": true,
+  "cost_usd": 7.7e-05,
+  "fallback": true,
+  "input_tokens": 10,
+  "instance_id": "inst",
+  "latency_ms": 0,
+  "model": "b",
+  "msg_count": 1,
+  "output_tokens": 2,
+  "priced": true,
+  "project": "-",
+  "provider": "deepinfra",
+  "request_id": "req_fixture",
+  "requested": "default",
+  "retry_reasons": [
+    "overloaded"
+  ],
+  "schema_version": 1,
+  "session": "fixture",
+  "status": 200,
+  "task": "fixture",
+  "time": "2026-12-13T20:07:08Z",
+  "usage_source": "upstream"
+}

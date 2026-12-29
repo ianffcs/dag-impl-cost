@@ -1,0 +1,34 @@
+# Tab-separated Native launch capability contract, owned by
+# scripts/native/capabilities.sh (staged as lib/capabilities.sh in the Skill
+# artifact). Record kinds:
+#
+#   artifact\t<name>                  native artifact name (impl-dag-opt-cost)
+#   platform\t<platform>              platform with a declared native artifact
+#   trace\t<depth>\t<argv template>   traced complete CLI request
+#   fixture\t<name>\t<json>           JSON fixture materialized by the tracer
+#
+# trace field 2 is the prefix depth used ONLY for launcher eligibility:
+# 1 = match the first argv word, 2 = match the first two words. trace field 3
+# is the complete argv (pipe-separated words with @dag, @routing, @out-dir,
+# @projection-out-dir, and @fixture:name placeholders) executed verbatim by the GraalVM tracer
+# scripts/native/ImplDagNative.java; the tracer never applies prefix depth as
+# an execution gate. fixture records declare small JSON documents (one-line,
+# no tabs) that the tracer writes under its work directory; @fixture:name in a
+# trace template resolves to the materialized file.
+artifact	impl-dag-opt-cost
+platform	linux-x86_64
+platform	linux-aarch64
+platform	macos-aarch64
+trace	1	--help
+trace	1	-h
+trace	1	config
+trace	2	config|--json
+trace	2	adaptive|digest|--dag|@dag|--routing|@routing
+trace	2	adaptive|status|--out-dir|@out-dir
+trace	2	adaptive|review|--out-dir|@out-dir|--dag|@fixture:review-dag|--routing|@fixture:review-routing|--print
+fixture	review-dag	{"task":"Trace the adaptive review path","nodes":[{"id":"review-node","brief":"Minimal one-node DAG for tracing adaptive review --print."}]}
+fixture	review-routing	{"decisions":{"review-node":{"needs_plan":false,"exec_model":"qwen-coder","time_estimates":{"cost":5,"fast":5},"cost_estimate":{"status":"estimated","usd":0.1,"basis":"native trace fixture"}}},"dispatch_mode":"serial","verification_model":"qwen-verifier"}
+trace	2	adaptive|projection|--out-dir|@projection-out-dir
+fixture	projection-dag	{"task":"Trace the OMH projection","feature_id":"trace-run","nodes":[{"id":"build","brief":"Read-only projection fixture","direction":"forward"}]}
+fixture	projection-routing	{"profile":"cost","decisions":{"build":{"needs_plan":false,"exec_model":"qwen-coder","time_estimates":{"cost":5,"fast":5},"cost_estimate":{"status":"estimated","usd":0.1,"basis":"native trace fixture"}}},"dispatch_mode":"serial","verification_model":"qwen-verifier"}
+fixture	projection-feature	{"id":"trace-run","run_id":"trace-run","status":"planned"}

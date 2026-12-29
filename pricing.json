@@ -1,0 +1,102 @@
+{
+  "deepseek-v4-1-flash": {
+    "input_per_million": 0.14,
+    "output_per_million": 0.42,
+    "provider": "deepinfra"
+  },
+  "deepseek-v4-flash-0731": {
+    "input_per_million": 0.06,
+    "output_per_million": 0.18,
+    "provider": "deepinfra"
+  },
+  "deepseek-v4-flash-deepinfra": {
+    "input_per_million": 0.09,
+    "output_per_million": 0.18,
+    "provider": "deepinfra"
+  },
+  "deepseek-v4-pro-0813": {
+    "input_per_million": 1.3,
+    "output_per_million": 2.6,
+    "provider": "deepinfra"
+  },
+  "deepseek-v4-pro-deepinfra": {
+    "input_per_million": 1.3,
+    "output_per_million": 2.6,
+    "provider": "deepinfra"
+  },
+  "gemma-4-26b-a4b-it": {
+    "input_per_million": 0.07,
+    "output_per_million": 0.34,
+    "provider": "deepinfra"
+  },
+  "gemma-4-31b-it": {
+    "input_per_million": 0.13,
+    "output_per_million": 0.38,
+    "provider": "deepinfra"
+  },
+  "glm-5-1": {
+    "input_per_million": 1.05,
+    "output_per_million": 3.5,
+    "provider": "deepinfra"
+  },
+  "glm-5-2": {
+    "input_per_million": 0.563,
+    "output_per_million": 1.8,
+    "provider": "deepinfra"
+  },
+  "glm-5-3": {
+    "input_per_million": 0.9,
+    "output_per_million": 3,
+    "provider": "deepinfra"
+  },
+  "glm-5-3-flash": {
+    "input_per_million": 0.075,
+    "output_per_million": 0.25,
+    "provider": "deepinfra"
+  },
+  "kimi-k2-6": {
+    "input_per_million": 0.75,
+    "output_per_million": 3.5,
+    "provider": "deepinfra"
+  },
+  "kimi-k2-7-code": {
+    "input_per_million": 0.68,
+    "output_per_million": 3.4,
+    "provider": "deepinfra"
+  },
+  "kimi-k3-deepinfra": {
+    "input_per_million": 2.85,
+    "output_per_million": 14.25,
+    "provider": "deepinfra"
+  },
+  "mimo-v2-5-pro": {
+    "input_per_million": 0.39,
+    "output_per_million": 1.17,
+    "provider": "deepinfra"
+  },
+  "nvidia-nemotron-3-super-120b-a12b": {
+    "input_per_million": 0.085,
+    "output_per_million": 0.4,
+    "provider": "deepinfra"
+  },
+  "nvidia-nemotron-3-ultra-550b-a55b": {
+    "input_per_million": 0.5,
+    "output_per_million": 2.2,
+    "provider": "deepinfra"
+  },
+  "qwen3-5-397b-a17b": {
+    "input_per_million": 0.45,
+    "output_per_million": 3,
+    "provider": "deepinfra"
+  },
+  "qwen3-6-35b-a3b": {
+    "input_per_million": 0.1,
+    "output_per_million": 0.95,
+    "provider": "deepinfra"
+  },
+  "qwen3-8-2-4t-a95b": {
+    "input_per_million": 2,
+    "output_per_million": 6,
+    "provider": "deepinfra"
+  }
+}

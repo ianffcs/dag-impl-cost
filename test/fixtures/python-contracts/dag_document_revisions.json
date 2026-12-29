@@ -1,0 +1,127 @@
+{
+  "description": "dag_document.py validation and dag_revisions.py canonical JSON / digest \u2014 golden expected values captured from the Python oracle",
+  "source_contract": "dag_document.validate_dag_document; dag_revisions._canonical / digest(dag, routing)",
+  "captured_from": "Python golden oracle (detached 83cf45a + OBS-09 patch), 2026-11-14",
+  "dag_input": {
+    "nodes": [
+      {
+        "id": "a",
+        "deps": [],
+        "writes": [
+          "docs/a.md"
+        ],
+        "brief": "node a brief"
+      },
+      {
+        "id": "b",
+        "deps": [
+          "a"
+        ],
+        "writes": [
+          "docs/b.md"
+        ],
+        "brief": "node b brief"
+      }
+    ]
+  },
+  "routing_input": {
+    "profile": "cost",
+    "strategy": "risk-first"
+  },
+  "validate_cases": [
+    {
+      "name": "dag_ok",
+      "expected": "OK"
+    },
+    {
+      "name": "dag_missing_dep",
+      "input": {
+        "nodes": [
+          {
+            "id": "a",
+            "deps": [
+              "missing"
+            ],
+            "brief": "x",
+            "writes": []
+          }
+        ]
+      },
+      "expected_error": "DagError: node a has unknown deps: missing"
+    },
+    {
+      "name": "dag_cycle",
+      "input": {
+        "nodes": [
+          {
+            "id": "a",
+            "deps": [
+              "b"
+            ],
+            "brief": "x",
+            "writes": []
+          },
+          {
+            "id": "b",
+            "deps": [
+              "a"
+            ],
+            "brief": "x",
+            "writes": []
+          }
+        ]
+      },
+      "expected_error": "DagError: cycle detected at node a"
+    },
+    {
+      "name": "dag_overlap",
+      "input": {
+        "nodes": [
+          {
+            "id": "a",
+            "deps": [],
+            "brief": "x",
+            "writes": [
+              "p"
+            ]
+          },
+          {
+            "id": "b",
+            "deps": [],
+            "brief": "x",
+            "writes": [
+              "p"
+            ]
+          }
+        ]
+      },
+      "expected_error": "DagError: unrelated nodes a and b have overlapping writes"
+    },
+    {
+      "name": "dag_bad_id",
+      "input": {
+        "nodes": [
+          {
+            "id": "a b",
+            "deps": [],
+            "brief": "x",
+            "writes": []
+          }
+        ]
+      },
+      "expected_error": "DagError: invalid node id: 'a b'"
+    },
+    {
+      "name": "dag_not_list",
+      "input": {
+        "nodes": {
+          "a": {}
+        }
+      },
+      "expected_error": "DagError: invalid DAG document: "
+    }
+  ],
+  "canonical_json": "{\"dag\":{\"nodes\":[{\"brief\":\"node a brief\",\"deps\":[],\"id\":\"a\",\"writes\":[\"docs/a.md\"]},{\"brief\":\"node b brief\",\"deps\":[\"a\"],\"id\":\"b\",\"writes\":[\"docs/b.md\"]}]},\"routing\":{\"profile\":\"cost\",\"strategy\":\"risk-first\"}}",
+  "digest": "af3b85bde0ec3866ff6370fc14cd87ee31eaccbf83c3abad715e2b26807f41fc",
+  "digest_keyorder_note": "digest is order-sensitive over the nodes LIST; reversing the node list changes the digest (4194a2bedfca68504ec6ef38095576a950ccfcc5fb75000bee0c72ce8d7294d8) \u2014 canonicalization sorts object KEYS, not array elements"
+}

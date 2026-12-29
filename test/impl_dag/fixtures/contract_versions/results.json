@@ -1,0 +1,9 @@
+[
+  {"name":"v1","ok":true,"result":{"schema_version":"impl_dag_single_task/v1","selection":{"selected_model":"code","reference_model":"reference"},"execution":{"lane":"swe_http","status":"succeeded","max_attempts":1},"cost":{"calls":[]}}},
+  {"name":"failed","ok":true,"result":{"schema_version":"impl_dag_single_task/v1","selection":{"selected_model":"code","reference_model":"reference"},"execution":{"status":"failed","error_kind":"gate-failed"},"cost":{"calls":[]}}},
+  {"name":"major","ok":false,"result":{"schema_version":"impl_dag_single_task/v2","selection":{"selected_model":"code","reference_model":"reference"},"execution":{"lane":"swe_http","status":"succeeded","max_attempts":1},"cost":{"calls":[]}}},
+  {"name":"other","ok":false,"result":{"schema_version":"bad/v1","selection":{"selected_model":"code","reference_model":"reference"},"execution":{"lane":"swe_http","status":"succeeded","max_attempts":1},"cost":{"calls":[]}}},
+  {"name":"numeric","ok":false,"result":{"schema_version":1,"selection":{"selected_model":"code","reference_model":"reference"},"execution":{"lane":"swe_http","status":"succeeded","max_attempts":1},"cost":{"calls":[]}}},
+  {"name":"null","ok":false,"result":{"schema_version":null,"selection":{"selected_model":"code","reference_model":"reference"},"execution":{"lane":"swe_http","status":"succeeded","max_attempts":1},"cost":{"calls":[]}}},
+  {"name":"absent","ok":false,"result":{"selection":{"selected_model":"code","reference_model":"reference"},"execution":{"lane":"swe_http","status":"succeeded","max_attempts":1},"cost":{"calls":[]}}}
+]

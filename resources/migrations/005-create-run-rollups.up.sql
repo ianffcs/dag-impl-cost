@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS run_rollups (
+    run_id TEXT PRIMARY KEY,
+    gross_spend_usd DOUBLE PRECISION NOT NULL DEFAULT 0,
+    accepted_spend_usd DOUBLE PRECISION NOT NULL DEFAULT 0,
+    estimated_spend_usd DOUBLE PRECISION NOT NULL DEFAULT 0,
+    actual_spend_usd DOUBLE PRECISION NOT NULL DEFAULT 0,
+    execution_seconds DOUBLE PRECISION NOT NULL DEFAULT 0,
+    wall_seconds DOUBLE PRECISION NOT NULL DEFAULT 0,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

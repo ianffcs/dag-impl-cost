@@ -1,0 +1,14 @@
+{
+  "description": "scripts/install_skills.py dry-run negative check with an explicit isolated --home",
+  "dry_run": {
+    "exit_code": 0,
+    "mode": "dry-run",
+    "ok": true,
+    "statuses": [
+      "would-link"
+    ],
+    "writes_outside_home": false
+  },
+  "source_contract": "scripts/install_skills.install(home, source) dry-run",
+  "captured_from": "Python golden oracle-clojure-port (detached 83cf45a + OBS-09 patch), 2026-11-14"
+}

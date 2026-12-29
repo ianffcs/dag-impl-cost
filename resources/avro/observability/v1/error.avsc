@@ -1,0 +1,19 @@
+{
+  "type": "record",
+  "name": "Error",
+  "namespace": "observability.v1",
+  "doc": "Error events",
+  "fields": [
+    {"name": "schema_version", "type": "int", "default": 1},
+    {"name": "event_id", "type": "string"},
+    {"name": "fact_key", "type": "string"},
+    {"name": "event_type", "type": "string"},
+    {"name": "run_id", "type": ["null", "string"], "default": null},
+    {"name": "user_id", "type": ["null", "string"], "default": null},
+    {"name": "occurred_at", "type": "string"},
+    {"name": "sequence_number", "type": "long"},
+    {"name": "error_type", "type": "string"},
+    {"name": "error_message", "type": "string"},
+    {"name": "source_event_type", "type": ["null", "string"], "default": null}
+  ]
+}
